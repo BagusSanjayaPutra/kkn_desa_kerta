@@ -156,10 +156,21 @@ function createCardHTML(item, isInsidePagesDir = false) {
     ? `<span style="color:#2E7D32; font-weight:600;">● Koordinat GPS Terverifikasi</span>` 
     : `<span style="color:#B25E1B; font-size:0.775rem;">○ Titik GPS Menunggu Survei Lapangan</span>`;
 
+  // Badge status booking & harga per orang
+  const isBookable = item.is_bookable === true;
+  const priceVal = Number(item.price) || 0;
+  const bookingBadge = isBookable
+    ? `<span class="badge badge-bookable">Bisa Dibooking</span>`
+    : '';
+  const priceLabel = priceVal > 0
+    ? `<span class="card-price">Rp ${priceVal.toLocaleString('id-ID')} <small>/ orang</small></span>`
+    : `<span class="card-price card-price-free">Gratis</span>`;
+
   return `
     <article class="destination-card">
       <div class="card-media">
         <span class="card-badge-top badge ${cat.class}">${cat.name}</span>
+        ${isBookable ? '<span class="card-booking-flag">Booking</span>' : ''}
         <img 
           src="${photoUrl}" 
           alt="${escapeHtml(item.name)}" 
@@ -169,8 +180,9 @@ function createCardHTML(item, isInsidePagesDir = false) {
         />
       </div>
       <div class="card-body">
-        <div style="margin-bottom: 0.5rem;">
+        <div style="margin-bottom: 0.5rem; display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
           <span class="badge-status ${status.class}">${status.text}</span>
+          ${bookingBadge}
         </div>
         <h3 class="card-title">
           <a href="${detailUrl}">${escapeHtml(item.name)}</a>
@@ -189,6 +201,7 @@ function createCardHTML(item, isInsidePagesDir = false) {
         </div>
 
         <div class="card-footer">
+          ${priceLabel}
           <a href="${detailUrl}" class="btn btn-outline btn-sm">Lihat Detail Faktual &rarr;</a>
         </div>
       </div>

@@ -24,12 +24,13 @@ async function initLeafletMap(mapElement) {
     return;
   }
 
-  // Koordinat acuan pusat wilayah administratif Desa Kerta
-  const villageCenter = [-8.343683, 115.276070];
+  // Koordinat acuan pusat wilayah administratif Desa Kerta, Payangan, Gianyar, Bali
+  // Sumber: Google Maps / OpenStreetMap — titik tengah desa Kerta, Kecamatan Payangan
+  const villageCenter = [-8.3785, 115.2434];
   const map = L.map('map', {
     scrollWheelZoom: false,
     zoomControl: true
-  }).setView(villageCenter, 13);
+  }).setView(villageCenter, 14);
 
   // Tile layer OpenStreetMap dengan atribusi resmi
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -143,6 +144,15 @@ async function initLeafletMap(mapElement) {
     // Sesuaikan bounds peta bila ada marker
     map.fitBounds(group.getBounds().pad(0.2));
   }
+
+  // Handle responsivitas perubahan ukuran layar & rotasi HP
+  let resizeTimeout;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      map.invalidateSize();
+    }, 200);
+  });
 
   // Render daftar destinasi yang sedang dalam pendataan (side panel pada pages/peta.html)
   const pendingListContainer = document.getElementById('map-pending-destinations');

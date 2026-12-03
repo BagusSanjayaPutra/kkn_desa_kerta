@@ -10,13 +10,14 @@
     "regency": "Kabupaten Gianyar",
     "province": "Provinsi Bali",
     "postalCode": "80572",
-    "officialWebsite": "https://kerta.desa.id",
     "officeAddress": "Jalan Raya Payangan - Desa Kerta, Payangan, Gianyar, Bali",
     "contactEmail": "info@kerta.desa.id",
-    "contactPhone": "Belum dikonfirmasi (Sekretariat Desa)"
+    "contactPhone": "+62 819-3637-0218 (Admin Sementara)",
+    "officialWebsite": "https://kerta.desa.id"
   },
   "announcement": {
     "bannerText": "📌 Luaran Program Kerja KKN Mahasiswa — Seluruh data dihimpun dari publikasi resmi Desa Kerta dan observasi lapangan yang bertanggung jawab."
   },
+  "whatsappNumber": "6281936370218",
   "heroSubtitle": "Temukan Keasrian Alam, Budaya, dan Pesona Agrowisata di Jantung Payangan, Gianyar"
 }

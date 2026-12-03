@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Vercel & IDE
+.vercel
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backups & Env
+data/backups/
+.env*
+kkn-desa-kerta/

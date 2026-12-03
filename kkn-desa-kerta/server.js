@@ -288,6 +288,46 @@ function requireAdmin(req, res) {
   return auth;
 }
 
+// ==================== HELPER BOOKING (HARGA & WHATSAPP) ====================
+
+// Normalisasi nomor WhatsApp: buang spasi, tanda hubung, tanda '+', hanya digit.
+// Format internasional tanpa '+' (contoh: 628123456789).
+function normalizeWhatsappNumber(value) {
+  if (value === null || value === undefined) return '';
+  const digits = String(value).replace(/[^0-9]/g, '');
+  return digits;
+}
+
+// Koersi input harga dari form (boleh string/number) menjadi integer non-negatif.
+function coerceNonNegativeInt(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const num = Number(value);
+  if (!Number.isFinite(num)) return NaN;
+  if (num < 0) return NaN;
+  return Math.floor(num);
+}
+
+// Validasi field booking pada payload destinasi. Mengembalikan pesan error atau null (valid).
+function validateBookingFields(body) {
+  if (body.price !== undefined) {
+    const p = coerceNonNegativeInt(body.price);
+    if (p === null) { /* kosong diizinkan, akan didefault */ }
+    else if (Number.isNaN(p)) return 'Harga per orang dewasa harus berupa angka nol atau lebih.';
+  }
+  if (body.price_child !== undefined) {
+    const pc = coerceNonNegativeInt(body.price_child);
+    if (pc === null) { /* kosong diizinkan */ }
+    else if (Number.isNaN(pc)) return 'Harga anak-anak harus berupa angka nol atau lebih.';
+  }
+  if (body.whatsapp_number !== undefined && body.whatsapp_number !== null && body.whatsapp_number !== '') {
+    const wa = normalizeWhatsappNumber(body.whatsapp_number);
+    if (wa.length < 8 || wa.length > 15) {
+      return 'Nomor WhatsApp tidak valid. Gunakan format internasional tanpa "+" dan tanpa spasi (contoh: 628123456789).';
+    }
+  }
+  return null;
+}
+
 // ==================== ROUTE HANDLERS ====================
 
 async function handleRequest(req, res) {
@@ -489,6 +529,12 @@ async function handleRequest(req, res) {
           return sendError(res, 400, 'Kategori objek wisata wajib dipilih.');
         }
 
+        // Validasi field harga & booking (angka non-negatif)
+        const priceErrors = validateBookingFields(body);
+        if (priceErrors) {
+          return sendError(res, 400, priceErrors);
+        }
+
         const destinations = readJsonFile('destinations.json', []);
 
         // Buat ID unik (WIS-001, WIS-002, ...)
@@ -550,6 +596,10 @@ async function handleRequest(req, res) {
           openingHours: body.openingHours ? body.openingHours.trim() : 'Informasi belum tersedia.',
           entranceFee: body.entranceFee ? body.entranceFee.trim() : 'Belum dikonfirmasi.',
           contact: body.contact ? body.contact.trim() : null,
+          price: coerceNonNegativeInt(body.price) ?? 0,
+          price_child: coerceNonNegativeInt(body.price_child) ?? 0,
+          is_bookable: body.is_bookable === true,
+          whatsapp_number: normalizeWhatsappNumber(body.whatsapp_number),
           sources: Array.isArray(body.sources) && body.sources.length > 0 ? body.sources : ['Survei Pendataan KKN'],
           verificationStatus: body.verificationStatus || 'pending_verification',
           publicationStatus: body.publicationStatus || 'draft',
@@ -585,6 +635,12 @@ async function handleRequest(req, res) {
         const index = destinations.findIndex(d => d.id === id);
         if (index === -1) {
           return sendError(res, 404, 'Objek wisata dengan ID tersebut tidak ditemukan.');
+        }
+
+        // Validasi field harga & booking sebelum mutasi
+        const updPriceError = validateBookingFields(body);
+        if (updPriceError) {
+          return sendError(res, 400, updPriceError);
         }
 
         const existing = destinations[index];
@@ -630,6 +686,18 @@ async function handleRequest(req, res) {
           openingHours: body.openingHours !== undefined ? body.openingHours : existing.openingHours,
           entranceFee: body.entranceFee !== undefined ? body.entranceFee : existing.entranceFee,
           contact: body.contact !== undefined ? body.contact : existing.contact,
+          price: body.price !== undefined
+            ? (coerceNonNegativeInt(body.price) ?? 0)
+            : (existing.price ?? 0),
+          price_child: body.price_child !== undefined
+            ? (coerceNonNegativeInt(body.price_child) ?? 0)
+            : (existing.price_child ?? 0),
+          is_bookable: body.is_bookable !== undefined
+            ? body.is_bookable === true
+            : (existing.is_bookable === true),
+          whatsapp_number: body.whatsapp_number !== undefined
+            ? normalizeWhatsappNumber(body.whatsapp_number)
+            : (existing.whatsapp_number || ''),
           sources: Array.isArray(body.sources) ? body.sources : existing.sources,
           verificationStatus: body.verificationStatus || existing.verificationStatus,
           publicationStatus: body.publicationStatus || existing.publicationStatus,
@@ -743,6 +811,51 @@ async function handleRequest(req, res) {
         await writeJsonFile('site-content.json', newContent);
 
         return sendJson(res, 200, { ok: true, message: 'Konten website berhasil diperbarui.', data: newContent });
+      }
+
+      // 14b. SETTINGS: GET & PUT (Konten site + nomor WhatsApp admin global)
+      if (pathname === '/api/settings' && method === 'GET') {
+        const content = readJsonFile('site-content.json', {});
+        // Fallback: jika site-content belum punya nomor WA, ambil dari admin-config.json
+        const adminConfig = readJsonFile('admin-config.json', {}) || {};
+        const settings = {
+          ...content,
+          whatsappNumber: normalizeWhatsappNumber(
+            (content && content.whatsappNumber) || adminConfig.whatsappNumber || ''
+          )
+        };
+        return sendJson(res, 200, { ok: true, data: settings });
+      }
+
+      if (pathname === '/api/settings' && method === 'PUT') {
+        if (!requireAdmin(req, res)) return;
+
+        const bodyBuf = await readBody(req);
+        let body;
+        try {
+          body = JSON.parse(bodyBuf.toString('utf8') || '{}');
+        } catch (e) {
+          return sendError(res, 400, 'Format JSON request tidak valid.');
+        }
+
+        const waError = validateBookingFields({ whatsapp_number: body.whatsappNumber });
+        if (waError) return sendError(res, 400, waError);
+
+        // Merge dengan konten lama agar field yang tidak dikirim tidak hilang
+        const existingContent = readJsonFile('site-content.json', {}) || {};
+        const newContent = { ...existingContent, ...body };
+
+        if (body.whatsappNumber !== undefined) {
+          newContent.whatsappNumber = normalizeWhatsappNumber(body.whatsappNumber);
+        }
+
+        await writeJsonFile('site-content.json', newContent);
+
+        return sendJson(res, 200, {
+          ok: true,
+          message: 'Pengaturan website berhasil diperbarui.',
+          data: newContent
+        });
       }
 
       // 15. UPLOAD FOTO PERMANEN

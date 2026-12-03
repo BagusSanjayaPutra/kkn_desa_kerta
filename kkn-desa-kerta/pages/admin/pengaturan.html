@@ -23,10 +23,10 @@
   <!-- Sidebar Navigasi -->
   <aside class="admin-sidebar">
     <a href="/admin" class="sidebar-brand">
-      <img src="/assets/images/brand/logo.svg" alt="Logo Desa Kerta" class="sidebar-brand-img" />
+      <img src="/assets/images/brand/logo-desa-kerta.png" alt="Lambang Desa Kerta" class="sidebar-brand-img" />
       <div class="sidebar-brand-text">
         <h2>Desa Kerta</h2>
-        <span>ADMIN CMS</span>
+        <span class="sidebar-brand-badge">ADMIN CMS</span>
       </div>
     </a>
 
@@ -207,6 +207,26 @@
               </div>
             </div>
 
+            <div style="border-top:1px solid var(--admin-border-light); padding-top:1.25rem; margin-top:1.5rem;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:var(--admin-primary); margin-bottom:0.75rem;">
+                💬 Booking via WhatsApp
+              </h4>
+              <div class="form-group">
+                <label for="set-wa-global" class="form-label">Nomor WhatsApp Admin Global</label>
+                <input
+                  type="text"
+                  id="set-wa-global"
+                  class="form-control"
+                  inputmode="numeric"
+                  placeholder="Contoh: 628123456789"
+                />
+                <div class="form-help" style="font-size:0.75rem; color:var(--admin-text-muted); margin-top:0.35rem;">
+                  Format internasional tanpa <code>+</code> dan tanpa spasi (contoh: <code>628123456789</code>).
+                  Nomor ini dipakai sebagai tujuan pesan booking bila destinasi tidak memiliki nomor WhatsApp sendiri.
+                </div>
+              </div>
+            </div>
+
             <button type="submit" class="btn-admin btn-admin-primary" style="margin-top:0.5rem;">
               Simpan Konten Website
             </button>
@@ -262,7 +282,8 @@
 
     async function loadSiteContent() {
       try {
-        const res = await API.get('/api/content');
+        // /api/settings mengembalikan seluruh site-content termasuk nomor WhatsApp global
+        const res = await API.get('/api/settings');
         if (res && res.ok && res.data) {
           const c = res.data;
           if (c.hero) {
@@ -287,6 +308,8 @@
             if (elPhone) elPhone.value = c.village.contactPhone || '';
             if (elWeb) elWeb.value = c.village.officialWebsite || '';
           }
+          const elWa = document.getElementById('set-wa-global');
+          if (elWa) elWa.value = c.whatsappNumber || '';
         }
       } catch (err) {
         console.error('Error memuat data pengaturan:', err);
@@ -304,6 +327,18 @@
           if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.textContent = 'Menyimpan...';
+          }
+
+          const waRaw = (document.getElementById('set-wa-global')?.value || '').trim();
+          const waClean = waRaw.replace(/[^0-9]/g, '');
+
+          if (waRaw && (waClean.length < 8 || waClean.length > 15)) {
+            AdminUI.toast('Nomor WhatsApp tidak valid. Gunakan format internasional tanpa "+" dan tanpa spasi (contoh: 628123456789).', 'error');
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = origText;
+            }
+            return;
           }
 
           const payload = {
@@ -325,11 +360,12 @@
               contactEmail: (document.getElementById('set-contact-email')?.value || '').trim(),
               contactPhone: (document.getElementById('set-contact-phone')?.value || '').trim(),
               officialWebsite: (document.getElementById('set-official-web')?.value || '').trim()
-            }
+            },
+            whatsappNumber: waClean
           };
 
           try {
-            const res = await API.put('/api/content', payload);
+            const res = await API.put('/api/settings', payload);
             if (res && res.ok) {
               AdminUI.toast('Konten website publik berhasil diperbarui!', 'success');
             } else {

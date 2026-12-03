@@ -104,6 +104,47 @@ function runTests() {
       errors++;
     }
 
+    // Field booking (harga & WhatsApp)
+    if (item.price !== undefined) {
+      if (typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price < 0) {
+        console.error(`❌ ${prefix}: price harus berupa angka nol atau lebih (ditemukan: ${JSON.stringify(item.price)}).`);
+        errors++;
+      }
+    } else {
+      console.warn(`⚠️  ${prefix}: PERINGATAN - field price belum tersedia.`);
+      warnings++;
+    }
+
+    if (item.price_child !== undefined) {
+      if (typeof item.price_child !== 'number' || !Number.isFinite(item.price_child) || item.price_child < 0) {
+        console.error(`❌ ${prefix}: price_child harus berupa angka nol atau lebih (ditemukan: ${JSON.stringify(item.price_child)}).`);
+        errors++;
+      }
+    } else {
+      console.warn(`⚠️  ${prefix}: PERINGATAN - field price_child belum tersedia.`);
+      warnings++;
+    }
+
+    if (item.is_bookable !== undefined && typeof item.is_bookable !== 'boolean') {
+      console.error(`❌ ${prefix}: is_bookable harus berupa boolean (true/false).`);
+      errors++;
+    }
+
+    if (item.whatsapp_number) {
+      const waDigits = String(item.whatsapp_number).replace(/[^0-9]/g, '');
+      const raw = String(item.whatsapp_number);
+      if (raw !== waDigits || waDigits.length < 8 || waDigits.length > 15) {
+        console.error(`❌ ${prefix}: whatsapp_number "${item.whatsapp_number}" tidak valid. Gunakan format internasional tanpa "+" dan tanpa spasi (8-15 digit).`);
+        errors++;
+      }
+    }
+
+    // Koordinat destinasi yang bisa dibooking sebaiknya memiliki harga yang masuk akal
+    if (item.is_bookable === true && item.price === undefined) {
+      console.error(`❌ ${prefix}: destinasi beris_bookable=true wajib memiliki field price.`);
+      errors++;
+    }
+
     // Integritas Koordinat Geografis (ATURAN UTAMA: Dilarang koordinat palsu!)
     if (!item.coordinates || typeof item.coordinates !== 'object') {
       console.error(`❌ ${prefix}: Objek coordinates hilang.`);

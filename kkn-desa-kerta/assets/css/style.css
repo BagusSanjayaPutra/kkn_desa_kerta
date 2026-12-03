@@ -170,8 +170,41 @@ button {
 }
 
 .brand-logo-img {
-  height: 42px;
+  height: 44px;
   width: auto;
+  object-fit: contain;
+  transition: transform var(--transition-fast);
+}
+
+.brand-link:hover .brand-logo-img {
+  transform: scale(1.05);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.3px;
+}
+
+@media (max-width: 480px) {
+  .brand-sub {
+    display: none;
+  }
 }
 
 .nav-menu {
@@ -201,7 +234,8 @@ button {
 .nav-link.active {
   color: var(--color-primary-dark);
   background-color: var(--color-sage-bg);
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px var(--color-sage-light);
 }
 
 .nav-toggle {
@@ -252,12 +286,49 @@ button {
 .hero-section {
   position: relative;
   background-color: var(--color-primary-dark);
-  background-image: url('../images/hero-desa-kerta.svg');
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(14, 32, 20, 0.82) 0%,
+      rgba(28, 56, 43, 0.65) 50%,
+      rgba(20, 40, 30, 0.80) 100%
+    ),
+    url('https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=1600&q=80&auto=format&fit=crop');
   background-size: cover;
-  background-position: center;
+  background-position: center 60%;
+  background-attachment: fixed;
   color: var(--color-text-light);
-  padding: 5rem 0 4.5rem;
+  padding: 7rem 0 6rem;
   overflow: hidden;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+}
+
+/* Efek dekorasi alam pada hero */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(90, 127, 108, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to top, var(--color-bg-ivory), transparent);
+  pointer-events: none;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
 }
 
 .hero-content {
@@ -268,16 +339,18 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(6px);
-  padding: 0.35rem 0.9rem;
+  background: rgba(90, 127, 108, 0.25);
+  border: 1px solid rgba(166, 210, 185, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0.4rem 1rem;
   border-radius: var(--radius-full);
   font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-  margin-bottom: 1.25rem;
-  color: #E6EFEA;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+  color: #C8E8D8;
+  text-transform: uppercase;
 }
 
 .hero-title {
@@ -366,15 +439,17 @@ button {
 .fact-card {
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-sage);
   padding: 1.5rem;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-left-color var(--transition-fast);
 }
 
 .fact-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
+  border-left-color: var(--color-primary);
 }
 
 .fact-number {
@@ -545,5 +620,79 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Responsiveness pelengkap: tombol hero & statistik di layar kecil */
+@media (max-width: 560px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .fact-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .section-header.text-center .btn,
+  .section-header .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Hero Stats Bar */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hero-stat-num {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(200, 232, 216, 0.85);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.hero-stat-sep {
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 560px) {
+  .hero-stats {
+    gap: 1rem;
+  }
+  .hero-stat-num {
+    font-size: 1.35rem;
+  }
+  .hero-section {
+    background-attachment: scroll;
   }
 }

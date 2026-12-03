@@ -28,13 +28,23 @@ if (!process.env.GITHUB_TOKEN) {
 }
 
 function getGitHubRepo() {
-  return process.env.GITHUB_REPO || 'suryacakraaa/kkn-desa-kerta';
+  return process.env.GITHUB_REPO || 'BagusSanjayaPutra/kkn_desa_kerta';
 }
 function getGitHubBranch() {
   return process.env.GITHUB_BRANCH || 'main';
 }
 function getGitHubToken() {
   return process.env.GITHUB_TOKEN || '';
+}
+// Prefix path di dalam repo (repo menyimpan project di subfolder, mis. "kkn-desa-kerta")
+function getGitHubPrefix() {
+  return (process.env.GITHUB_PREFIX || '').replace(/^\/+|\/+$/g, '');
+}
+// Gabungkan prefix repo dengan path relatif project ("data/x.json" -> "kkn-desa-kerta/data/x.json")
+function repoPath(filePath) {
+  const clean = String(filePath).replace(/^(\.\/|\/)/, '');
+  const prefix = getGitHubPrefix();
+  return prefix ? `${prefix}/${clean}` : clean;
 }
 
 function isGitHubSyncEnabled() {
@@ -93,7 +103,7 @@ async function commitFileToGitHub({ filePath, content, isBinary = false, message
 
   const repo = getGitHubRepo();
   const branch = getGitHubBranch();
-  const cleanPath = filePath.replace(/^(\.\/|\/)/, '');
+  const cleanPath = repoPath(filePath);
   const commitMsg = message || `chore(cms): update ${cleanPath} via Admin CMS [skip ci]`;
 
   try {
@@ -179,7 +189,7 @@ async function fetchFileFromGitHub(filePath) {
 
   const repo = getGitHubRepo();
   const branch = getGitHubBranch();
-  const cleanPath = filePath.replace(/^(\.\/|\/)/, '');
+  const cleanPath = repoPath(filePath);
   try {
     const rawBuf = await githubRawRequest(
       `/repos/${repo}/contents/${cleanPath}?ref=${branch}`
@@ -206,7 +216,7 @@ async function fetchBinaryFromGitHub(filePath) {
 
   const repo = getGitHubRepo();
   const branch = getGitHubBranch();
-  const cleanPath = filePath.replace(/^(\.\/|\/)/, '');
+  const cleanPath = repoPath(filePath);
   try {
     return await githubRawRequest(
       `/repos/${repo}/contents/${cleanPath}?ref=${branch}`

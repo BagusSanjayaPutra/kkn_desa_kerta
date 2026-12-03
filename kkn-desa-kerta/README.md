@@ -139,7 +139,35 @@ Akses di browser:
 ### F. Pengaturan Website & Keamanan (`/admin/pengaturan`)
 - Mengubah teks judul utama, subjudul, dan badge hero beranda.
 - Mengubah alamat kantor desa, email, nomor telepon, dan website resmi.
+- **Nomor WhatsApp Admin Global** — tujuan pesan booking bila destinasi tidak punya nomor WA sendiri.
 - Fitur ganti kata sandi administrator dengan validasi kata sandi saat ini.
+
+### G. Booking via WhatsApp (Halaman Detail)
+- Form booking di `pages/detail.html` (dirender `assets/js/detail.js`): nama, tanggal kunjungan, jumlah dewasa, jumlah anak-anak, dan catatan opsional.
+- **Kalkulasi estimasi real-time**: harga satuan × jumlah orang = total estimasi, dihitung dari field `price` (dewasa) dan `price_child` (anak) pada `data/destinations.json`.
+- Tombol **Booking via WhatsApp** membuka `https://wa.me/<nomor>?text=<pesan>` dengan pesan yang sudah terisi otomatis (format pesan sesuai spesifikasi proyek).
+- Prioritas nomor tujuan: `whatsapp_number` destinasi → `whatsappNumber` global (`data/site-content.json`) → `whatsappNumber` fallback (`data/admin-config.json`).
+- **Validasi form dilakukan di frontend** (nama wajib, tanggal tidak lampau, dewasa minimal 1, jumlah maksimal 500).
+- Riwayat booking **tidak disimpan** di website maupun file JSON — murni redirect ke WhatsApp.
+
+---
+
+## 5A. Skema Field Booking pada `data/destinations.json`
+
+| Field | Tipe | Keterangan |
+|---|---|---|
+| `price` | integer | Harga per orang dewasa dalam Rupiah (0 = gratis) |
+| `price_child` | integer | Harga per anak-anak dalam Rupiah (0 = gratis) |
+| `is_bookable` | boolean | `true` = form booking WhatsApp tampil di halaman detail |
+| `whatsapp_number` | string | Nomor WA khusus destinasi, format internasional tanpa `+`/spasi (opsional, fallback ke nomor global) |
+
+Field tersimpan melalui API `POST/PUT /api/destinations[/:id]` dan divalidasi server (angka non-negatif, nomor WA 8–15 digit).
+
+### Endpoint Terkait
+- `GET /api/destinations` — mengembalikan seluruh field di atas.
+- `PUT /api/destinations/:id` — memperbarui field harga/booking (terproteksi token admin).
+- `GET /api/settings` — seluruh `site-content.json` + `whatsappNumber` global (dengan fallback `admin-config.json`).
+- `PUT /api/settings` — merge-update konten site termasuk nomor WhatsApp global (terproteksi token admin).
 
 ---
 
@@ -194,7 +222,36 @@ Menguji 14 alur wajib secara otomatis terhadap server aktif:
    ```
 4. Hubungkan domain desa (misal: `wisata.kerta.desa.id`) menggunakan reverse proxy Nginx ke port 3000.
 
-### Opsi B: Deployment Statis (GitHub Pages)
+### Opsi B: Hostinger Shared Hosting (Node.js) — Target Utama Deploy
+Hostinger (paket *Business* / *Cloud*) mendukung menjalankan aplikasi Node.js melalui hPanel.
+
+1. **Siapkan aplikasi di hPanel**
+   - Login hPanel → **Websites → Setup Node.js Application**.
+   - Pilih versi Node.js **v18 atau lebih baru**, domain yang dituju, dan folder `public_html/kkn-desa-kerta` (atau subfolder).
+   - *Startup file*: `server.js`.
+2. **Unggah source code**
+   - Via **File Manager** hPanel atau FTP/SFTP, unggah seluruh isi folder proyek (termasuk folder `data/`, `assets/`, `pages/`, `api/`).
+   - Pastikan struktur folder identik dengan §2 Struktur Direktori.
+3. **Install dependency & jalankan**
+   - Buka **Terminal** hPanel di folder aplikasi, lalu:
+     ```bash
+     npm install        # hanya devDependency @vercel/node; runtime zero-dependency
+     npm test           # verifikasi integritas data sebelum live
+     npm start          # server.js berjalan di PORT dari environment (default 3000)
+     ```
+   - Atau klik tombol **Run / Restart** pada panel Node.js hPanel.
+4. **Environment**
+   - Port diambil dari `process.env.PORT` (otomatis disediakan Hostinger) — tidak perlu diubah di kode.
+   - Seluruh path file JSON sudah memakai `path.join(__dirname, ...)` sehingga kompatibel dengan working directory hosting mana pun.
+5. **Routing**
+   - Routing utama (halaman publik, `/admin/*`, `/api/*`) ditangani oleh `server.js` sendiri — clean URL tidak bergantung pada Apache.
+   - File `.htaccess` disediakan sebagai lapisan tambahan: paksa HTTPS, clean URL statis, blokir `data/admin-config.json` & `data/backups/`, security header, dan cache aset (aktif bila Apache ikut melayani file statis).
+6. **Setelah Live**
+   - Ganti nomor WhatsApp global di `/admin/pengaturan` (atau `data/site-content.json` → field `whatsappNumber`) dari placeholder `628123456789` ke nomor asli admin desa.
+   - Segera ganti password admin default (lihat §4).
+   - Karena filesystem hosting dapat bersifat read-only pada beberapa konfigurasi, pastikan folder `data/` dapat ditulis bila ingin perubahan CMS bertahan (opsional: aktifkan GitHub Sync di `lib/github-sync.js` untuk persistensi permanen).
+
+### Opsi C: Deployment Statis (GitHub Pages)
 Jika desa hanya membutuhkan tampilan publik tanpa server CMS aktif:
 1. Ekspor file proyek ke repositori GitHub.
 2. Seluruh website publik tetap dapat berjalan mandiri berkat modul fallback `data/destinations.js`.

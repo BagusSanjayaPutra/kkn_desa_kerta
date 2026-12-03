@@ -44,6 +44,308 @@ function renderNotFound(container) {
   `;
 }
 
+/**
+ * Format angka Rupiah → "Rp 15.000"
+ */
+function formatRupiah(amount) {
+  const n = Number(amount);
+  if (!Number.isFinite(n)) return 'Rp 0';
+  return 'Rp ' + Math.floor(n).toLocaleString('id-ID');
+}
+
+/**
+ * Resolusi nomor WhatsApp tujuan booking.
+ * Prioritas: nomor khusus destinasi → nomor global site-content → nomor fallback admin-config.
+ */
+async function resolveWhatsappNumber(item) {
+  const local = String(item.whatsapp_number || '').replace(/[^0-9]/g, '');
+  if (local.length >= 8) return local;
+
+  try {
+    const content = await DataService.getSiteContent();
+    const global = String((content && content.whatsappNumber) || '').replace(/[^0-9]/g, '');
+    if (global.length >= 8) return global;
+  } catch (e) { /* abaikan */ }
+
+  return '';
+}
+
+/**
+ * Panel harga + badge status booking (ditampilkan sebelum form booking)
+ */
+function renderPricePanel(item) {
+  const price = Number(item.price) || 0;
+  const priceChild = Number(item.price_child) || 0;
+  const isBookable = item.is_bookable === true;
+
+  const adultLine = price > 0
+    ? `<span class="price-amount">${formatRupiah(price)} <small>/ orang</small></span>`
+    : `<span class="price-amount price-free">Gratis</span>`;
+
+  const childLine = priceChild > 0
+    ? `<span class="price-amount">${formatRupiah(priceChild)} <small>/ anak-anak</small></span>`
+    : `<span class="price-amount price-free">Gratis <small>/ anak-anak</small></span>`;
+
+  return `
+    <div class="price-panel">
+      <div class="price-panel-head">
+        <span class="info-item-label">Estimasi Harga Tiket</span>
+        <span class="badge ${isBookable ? 'badge-bookable' : 'badge-not-bookable'}">
+          ${isBookable ? 'Bisa Dibooking' : 'Belum Bisa Dibooking'}
+        </span>
+      </div>
+      <div class="price-row">
+        <span class="price-label">Dewasa</span>
+        ${adultLine}
+      </div>
+      <div class="price-row">
+        <span class="price-label">Anak-anak</span>
+        ${childLine}
+      </div>
+      <p class="price-note">${escapeHtml(item.entranceFee || 'Harga dapat berubah sewaktu-waktu sesuai kebijakan pengelola.')}</p>
+    </div>
+  `;
+}
+
+/**
+ * Form booking + kalkulasi real-time + tombol Booking via WhatsApp
+ */
+function renderBookingSection(item) {
+  const isBookable = item.is_bookable === true;
+
+  if (!isBookable) {
+    return `
+      <div class="booking-unavailable">
+        <p><strong>Destinasi ini belum dapat dibooking secara online.</strong></p>
+        <p>Silakan hubungi pengelola atau sekretariat desa untuk koordinasi kunjungan Anda.</p>
+      </div>
+    `;
+  }
+
+  const price = Number(item.price) || 0;
+  const priceChild = Number(item.price_child) || 0;
+  const today = new Date().toISOString().split('T')[0];
+
+  return `
+    <div class="booking-form-wrap">
+      <p class="booking-intro">
+        Isi data di bawah ini untuk mengirim permintaan booking ke admin Desa Kerta melalui WhatsApp.
+        Estimasi biaya dihitung otomatis dari harga tiket destinasi ini.
+      </p>
+
+      <form id="booking-form" class="booking-form" novalidate>
+        <div class="booking-form-grid">
+          <div class="form-field form-field-full">
+            <label for="bk-name">Nama Lengkap Pengunjung <span class="req">*</span></label>
+            <input type="text" id="bk-name" name="name" placeholder="Contoh: I Wayan Adi" autocomplete="name" required />
+            <span class="field-error" data-error-for="bk-name"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="bk-date">Tanggal Kunjungan <span class="req">*</span></label>
+            <input type="date" id="bk-date" name="date" min="${today}" required />
+            <span class="field-error" data-error-for="bk-date"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="bk-adult">Jumlah Dewasa <span class="req">*</span></label>
+            <input type="number" id="bk-adult" name="adult" min="1" max="500" step="1" value="1" required />
+            <span class="field-error" data-error-for="bk-adult"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="bk-child">Jumlah Anak-anak</label>
+            <input type="number" id="bk-child" name="child" min="0" max="500" step="1" value="0" />
+            <span class="field-error" data-error-for="bk-child"></span>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="bk-note">Catatan Tambahan <span style="font-weight:400; color:var(--color-text-subtle);">(opsional)</span></label>
+            <textarea id="bk-note" name="note" rows="3" placeholder="Contoh: Rombongan 2 bus, membutuhkan pemandu..."></textarea>
+          </div>
+        </div>
+
+        <div class="booking-summary" aria-live="polite">
+          <div class="summary-title">Rincian Estimasi Biaya</div>
+          <div class="summary-line" id="sum-adult-line">
+            <span id="sum-adult-label">Dewasa × 1</span>
+            <span id="sum-adult-total">${formatRupiah(price)}</span>
+          </div>
+          <div class="summary-line" id="sum-child-line">
+            <span id="sum-child-label">Anak-anak × 0</span>
+            <span id="sum-child-total">${formatRupiah(0)}</span>
+          </div>
+          <div class="summary-total">
+            <span>Total Estimasi</span>
+            <strong id="sum-grand-total">${formatRupiah(price)}</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary booking-submit-btn">
+          Booking via WhatsApp
+        </button>
+        <p class="booking-hint">
+          Data booking tidak disimpan di website — Anda akan diarahkan ke WhatsApp dengan pesan yang sudah terisi otomatis.
+        </p>
+      </form>
+    </div>
+  `;
+}
+
+/**
+ * Inisialisasi kalkulasi real-time & submit ke WhatsApp
+ */
+function initBookingForm(item, whatsappNumber) {
+  const form = document.getElementById('booking-form');
+  if (!form) return;
+
+  const priceAdult = Number(item.price) || 0;
+  const priceChild = Number(item.price_child) || 0;
+
+  const nameInput = document.getElementById('bk-name');
+  const dateInput = document.getElementById('bk-date');
+  const adultInput = document.getElementById('bk-adult');
+  const childInput = document.getElementById('bk-child');
+  const noteInput = document.getElementById('bk-note');
+
+  const sumAdultLabel = document.getElementById('sum-adult-label');
+  const sumAdultTotal = document.getElementById('sum-adult-total');
+  const sumChildLine = document.getElementById('sum-child-line');
+  const sumChildLabel = document.getElementById('sum-child-label');
+  const sumChildTotal = document.getElementById('sum-child-total');
+  const sumGrand = document.getElementById('sum-grand-total');
+
+  function readCounts() {
+    let adult = parseInt(adultInput.value, 10);
+    let child = parseInt(childInput.value, 10);
+    if (!Number.isFinite(adult) || adult < 1) adult = adultInput.value === '' ? 1 : Math.max(1, adult || 1);
+    if (!Number.isFinite(child) || child < 0) child = 0;
+    return { adult, child };
+  }
+
+  function updateSummary() {
+    const { adult, child } = readCounts();
+    const adultTotal = adult * priceAdult;
+    const childTotal = child * priceChild;
+    const grand = adultTotal + childTotal;
+
+    sumAdultLabel.textContent = `Dewasa × ${adult} @ ${formatRupiah(priceAdult)}`;
+    sumAdultTotal.textContent = formatRupiah(adultTotal);
+
+    if (priceChild > 0 || child > 0) {
+      sumChildLine.style.display = '';
+      sumChildLabel.textContent = `Anak-anak × ${child} @ ${formatRupiah(priceChild)}`;
+      sumChildTotal.textContent = formatRupiah(childTotal);
+    } else {
+      sumChildLine.style.display = 'none';
+    }
+
+    sumGrand.textContent = formatRupiah(grand);
+    return { adult, child, grand };
+  }
+
+  ['input', 'change'].forEach(evt => {
+    adultInput.addEventListener(evt, updateSummary);
+    childInput.addEventListener(evt, updateSummary);
+  });
+  updateSummary();
+
+  function setFieldError(id, message) {
+    const span = form.querySelector(`[data-error-for="${id}"]`);
+    const input = document.getElementById(id);
+    if (span) span.textContent = message || '';
+    if (input) input.classList.toggle('is-invalid', !!message);
+    return !message;
+  }
+
+  function validate() {
+    let ok = true;
+
+    ok = setFieldError('bk-name', nameInput.value.trim() ? '' : 'Nama lengkap wajib diisi.') && ok;
+
+    if (!dateInput.value) {
+      ok = setFieldError('bk-date', 'Tanggal kunjungan wajib dipilih.') && ok;
+    } else if (dateInput.min && dateInput.value < dateInput.min) {
+      ok = setFieldError('bk-date', 'Tanggal kunjungan tidak boleh di masa lalu.') && ok;
+    } else {
+      ok = setFieldError('bk-date', '') && ok;
+    }
+
+    const adultRaw = parseInt(adultInput.value, 10);
+    if (!Number.isFinite(adultRaw) || adultRaw < 1) {
+      ok = setFieldError('bk-adult', 'Jumlah dewasa minimal 1 orang.') && ok;
+    } else if (adultRaw > 500) {
+      ok = setFieldError('bk-adult', 'Jumlah dewasa maksimal 500 orang.') && ok;
+    } else {
+      ok = setFieldError('bk-adult', '') && ok;
+    }
+
+    const childRaw = childInput.value === '' ? 0 : parseInt(childInput.value, 10);
+    if (!Number.isFinite(childRaw) || childRaw < 0) {
+      ok = setFieldError('bk-child', 'Jumlah anak-anak tidak boleh negatif.') && ok;
+    } else if (childRaw > 500) {
+      ok = setFieldError('bk-child', 'Jumlah anak-anak maksimal 500 orang.') && ok;
+    } else {
+      ok = setFieldError('bk-child', '') && ok;
+    }
+
+    return ok;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    if (!validate()) {
+      const firstInvalid = form.querySelector('.is-invalid');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    if (!whatsappNumber) {
+      alert('Nomor WhatsApp admin belum dikonfigurasi. Silakan hubungi pengelola desa.');
+      return;
+    }
+
+    const { adult, child, grand } = updateSummary();
+    const nama = nameInput.value.trim();
+    const tanggal = dateInput.value;
+    const catatan = noteInput.value.trim() || '-';
+
+    // Format tanggal lokal Indonesia (mis. 15 Oktober 2026)
+    let tanggalDisplay = tanggal;
+    try {
+      tanggalDisplay = new Date(tanggal + 'T00:00:00').toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+    } catch (err) { /* fallback string ISO */ }
+
+    // Pesan sopan: jarak antar baris lega + emoji ditempatkan di posisi wajar
+    // (sapaan, penekanan biaya, dan penutup) agar tidak terasa ramai/mepet
+    const message =
+`Halo Admin Desa Kerta 🙂
+
+Saya ingin melakukan booking dengan detail sebagai berikut:
+
+Tempat: ${item.name}
+
+Nama: ${nama}
+
+Tanggal: ${tanggalDisplay}
+
+Jumlah: ${adult} dewasa, ${child} anak-anak
+
+💰 Estimasi biaya: ${formatRupiah(grand)}
+
+Catatan: ${catatan}
+
+Mohon konfirmasi ketersediaan tempat ya.
+Terima kasih 🙏`;
+
+    const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(waUrl, '_blank', 'noopener');
+  });
+}
+
 function renderDetail(container, item) {
   const cat = formatCategoryLabel(item.category);
   const status = formatStatusLabel(item.verificationStatus);
@@ -171,6 +473,13 @@ function renderDetail(container, item) {
           </p>
         </article>
 
+        <!-- Blok Harga & Booking (harga ditampilkan sebelum form) -->
+        <article class="article-block booking-block">
+          <h3>Harga &amp; Booking Kunjungan</h3>
+          ${renderPricePanel(item)}
+          ${renderBookingSection(item)}
+        </article>
+
         <article class="article-block">
           <h3>Fasilitas &amp; Kondisi Eksisting</h3>
           ${facilitiesHTML}
@@ -251,5 +560,12 @@ function renderDetail(container, item) {
     L.marker([lat, lng]).addTo(miniMap)
       .bindPopup(`<strong>${escapeHtml(item.name)}</strong>`)
       .openPopup();
+  }
+
+  // Inisialisasi form booking (kalkulasi harga real-time + tombol WhatsApp)
+  if (item.is_bookable === true) {
+    resolveWhatsappNumber(item).then(waNumber => {
+      initBookingForm(item, waNumber);
+    }).catch(() => initBookingForm(item, ''));
   }
 }

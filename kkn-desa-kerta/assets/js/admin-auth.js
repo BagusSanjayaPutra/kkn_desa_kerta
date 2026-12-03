@@ -59,12 +59,43 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
-    // Inisialisasi sidebar toggle mobile
+    // Inisialisasi sidebar toggle & backdrop mobile
     const toggleBtn = document.querySelector('.sidebar-toggle-btn');
     const sidebar = document.querySelector('.admin-sidebar');
     if (toggleBtn && sidebar) {
-      toggleBtn.addEventListener('click', () => {
-        sidebar.classList.toggle('open');
+      let backdrop = document.querySelector('.admin-sidebar-backdrop');
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.className = 'admin-sidebar-backdrop';
+        document.body.appendChild(backdrop);
+      }
+
+      const closeSidebar = () => {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      };
+
+      const toggleSidebar = () => {
+        const isOpen = sidebar.classList.toggle('open');
+        if (isOpen) {
+          backdrop.classList.add('active');
+        } else {
+          backdrop.classList.remove('active');
+        }
+      };
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSidebar();
+      });
+
+      backdrop.addEventListener('click', closeSidebar);
+
+      // Tutup sidebar jika tautan di klik di mobile
+      sidebar.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 900) closeSidebar();
+        });
       });
     }
   }

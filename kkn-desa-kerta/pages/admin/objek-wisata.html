@@ -16,10 +16,10 @@
   <!-- Sidebar Navigasi -->
   <aside class="admin-sidebar">
     <a href="/admin" class="sidebar-brand">
-      <img src="/assets/images/brand/logo.svg" alt="Logo Desa Kerta" class="sidebar-brand-img" />
+      <img src="/assets/images/brand/logo-desa-kerta.png" alt="Lambang Desa Kerta" class="sidebar-brand-img" />
       <div class="sidebar-brand-text">
         <h2>Desa Kerta</h2>
-        <span>ADMIN CMS</span>
+        <span class="sidebar-brand-badge">ADMIN CMS</span>
       </div>
     </a>
 
@@ -156,7 +156,7 @@
 
       <!-- Filter & Pencarian Toolbar -->
       <div class="admin-card" style="padding:1rem 1.25rem; margin-bottom:1.5rem;">
-        <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:1rem;">
+        <div class="admin-filter-grid">
           <input 
             type="text" 
             id="filter-search" 
@@ -186,6 +186,7 @@
                 <th>Nama Objek Wisata</th>
                 <th>Kategori</th>
                 <th>Publikasi</th>
+                <th>Harga / Booking</th>
                 <th>Verifikasi Data</th>
                 <th>Titik GPS</th>
                 <th style="text-align:right;">Aksi</th>
@@ -193,7 +194,7 @@
             </thead>
             <tbody id="destinations-table-body">
               <tr>
-                <td colspan="8" style="text-align:center; padding:2rem; color:var(--admin-text-muted);">
+                <td colspan="9" style="text-align:center; padding:2rem; color:var(--admin-text-muted);">
                   Memuat data objek wisata...
                 </td>
               </tr>
@@ -359,6 +360,40 @@
             <input type="text" id="form-dest-facilities" class="form-control" placeholder="Area parkir, Toilet, Gazebo, Warung makan..." />
           </div>
 
+          <!-- Harga & Booking via WhatsApp -->
+          <div style="background:#F4F7F5; border:1px solid var(--admin-border); border-radius:8px; padding:1.25rem; margin-bottom:1.25rem;">
+            <div style="font-size:0.875rem; font-weight:700; color:var(--admin-primary-dark); margin-bottom:0.75rem;">
+              💰 Harga &amp; Booking via WhatsApp
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="form-dest-price" class="form-label">Harga Per Orang Dewasa (Rp)</label>
+                <input type="number" min="0" step="1" id="form-dest-price" class="form-control" placeholder="Contoh: 15000" />
+                <div class="form-help">Isi 0 jika gratis. Digunakan untuk kalkulasi estimasi biaya booking.</div>
+              </div>
+              <div class="form-group">
+                <label for="form-dest-price-child" class="form-label">Harga Per Anak-anak (Rp)</label>
+                <input type="number" min="0" step="1" id="form-dest-price-child" class="form-control" placeholder="Contoh: 10000" />
+                <div class="form-help">Isi 0 jika gratis untuk anak-anak.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="display:flex; align-items:center; gap:0.5rem; margin-top:1.5rem;">
+                <input type="checkbox" id="form-dest-bookable" style="width:18px; height:18px;" />
+                <label for="form-dest-bookable" style="font-size:0.8125rem; font-weight:600; cursor:pointer;">
+                  Bisa Dibooking (tampilkan form booking WhatsApp di halaman detail)
+                </label>
+              </div>
+              <div class="form-group">
+                <label for="form-dest-wa" class="form-label">Nomor WhatsApp Khusus (Opsional)</label>
+                <input type="text" id="form-dest-wa" class="form-control" placeholder="Contoh: 628123456789" />
+                <div class="form-help">Format internasional tanpa "+" dan tanpa spasi. Kosongkan untuk memakai nomor global.</div>
+              </div>
+            </div>
+          </div>
+
           <div class="form-group">
             <label for="form-dest-sources" class="form-label">Sumber Informasi Faktual (Pisahkan dengan koma)</label>
             <input type="text" id="form-dest-sources" class="form-control" placeholder="Website Desa (kerta.desa.id), Balai Cagar Budaya, Wawancara Pengelola..." />
@@ -446,7 +481,7 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2.5rem; color:var(--admin-text-muted);">Tidak ada objek wisata yang cocok dengan filter pencarian.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:2.5rem; color:var(--admin-text-muted);">Tidak ada objek wisata yang cocok dengan filter pencarian.</td></tr>`;
         return;
       }
 
@@ -470,9 +505,19 @@
           fallbackSrc = isFileProto ? '../../assets/images/destinations/munduk-asri-1.svg' : '/assets/images/destinations/munduk-asri-1.svg';
         }
 
-        const coordsText = hasCoords 
-          ? `<span style="color:#2E7D32; font-weight:600; font-size:0.775rem;">${item.coordinates.latitude}, ${item.coordinates.longitude}</span>` 
+        const coordsText = hasCoords
+          ? `<span style="color:#2E7D32; font-weight:600; font-size:0.775rem;">${item.coordinates.latitude}, ${item.coordinates.longitude}</span>`
           : `<span style="color:#8D6E18; font-style:italic; font-size:0.775rem;">Menunggu GPS</span>`;
+
+        const priceVal = Number(item.price) || 0;
+        const priceChildVal = Number(item.price_child) || 0;
+        const priceText = priceVal > 0
+          ? `<strong>Rp ${priceVal.toLocaleString('id-ID')}</strong><span style="font-size:0.75rem; color:var(--admin-text-subtle);">/org</span>
+             ${priceChildVal > 0 ? `<div style="font-size:0.75rem; color:var(--admin-text-subtle);">Anak: Rp ${priceChildVal.toLocaleString('id-ID')}</div>` : ''}`
+          : `<span style="color:#2E7D32; font-size:0.775rem; font-weight:600;">Gratis</span>`;
+        const bookableBadge = item.is_bookable === true
+          ? `<span class="badge-pub badge-pub-published" style="margin-top:4px; display:inline-block;">Bisa Dibooking</span>`
+          : `<span class="badge-pub badge-pub-draft" style="margin-top:4px; display:inline-block;">Tidak Dibooking</span>`;
 
         return `
           <tr>
@@ -486,6 +531,7 @@
             </td>
             <td><span style="text-transform:capitalize;">${AdminUI.escapeHtml(item.category)}</span></td>
             <td><span class="badge-pub ${pubClass}">${pubLabel}</span></td>
+            <td>${priceText}${bookableBadge}</td>
             <td><span class="badge-ver ${verClass}">${verLabel}</span></td>
             <td>${coordsText}</td>
             <td style="text-align:right; white-space:nowrap;">
@@ -618,6 +664,10 @@
           openingHours: document.getElementById('form-dest-hours').value.trim() || null,
           entranceFee: document.getElementById('form-dest-fee').value.trim() || null,
           contact: document.getElementById('form-dest-contact').value.trim() || null,
+          price: parseInt(document.getElementById('form-dest-price').value, 10) || 0,
+          price_child: parseInt(document.getElementById('form-dest-price-child').value, 10) || 0,
+          is_bookable: document.getElementById('form-dest-bookable').checked === true,
+          whatsapp_number: document.getElementById('form-dest-wa').value.trim(),
           facilities: document.getElementById('form-dest-facilities').value.split(',').map(s => s.trim()).filter(Boolean),
           sources: document.getElementById('form-dest-sources').value.split(',').map(s => s.trim()).filter(Boolean),
           verificationNotes: document.getElementById('form-dest-ver-notes').value.trim() || null,
@@ -714,6 +764,10 @@
       document.getElementById('form-dest-hours').value = item.openingHours || '';
       document.getElementById('form-dest-fee').value = item.entranceFee || '';
       document.getElementById('form-dest-contact').value = item.contact || '';
+      document.getElementById('form-dest-price').value = (item.price !== undefined && item.price !== null) ? item.price : '';
+      document.getElementById('form-dest-price-child').value = (item.price_child !== undefined && item.price_child !== null) ? item.price_child : '';
+      document.getElementById('form-dest-bookable').checked = item.is_bookable === true;
+      document.getElementById('form-dest-wa').value = item.whatsapp_number || '';
       document.getElementById('form-dest-facilities').value = (item.facilities || []).join(', ');
       document.getElementById('form-dest-sources').value = (item.sources || []).join(', ');
       document.getElementById('form-dest-ver-notes').value = item.verificationNotes || '';

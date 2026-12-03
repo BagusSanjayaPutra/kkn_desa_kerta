@@ -31,7 +31,11 @@
     <div class="container">
       <nav class="navbar" aria-label="Navigasi Utama">
         <a href="/" class="brand-link" aria-label="Beranda Jelajah Desa Kerta">
-          <img src="/assets/images/brand/logo.svg" alt="Logo Jelajah Desa Kerta" class="brand-logo-img" />
+          <img src="/assets/images/brand/logo-desa-kerta.png" alt="Lambang Desa Kerta" class="brand-logo-img" />
+          <div class="brand-text">
+            <span class="brand-title">Jelajah Desa Kerta</span>
+            <span class="brand-sub">Payangan, Gianyar &bull; Bali</span>
+          </div>
         </a>
 
         <button class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="main-nav-menu">
@@ -64,7 +68,7 @@
       </div>
 
       <!-- Layout Dua Kolom: Peta Utama & Daftar Status Survei Lapangan -->
-      <div style="display:grid; grid-template-columns:2.2fr 1fr; gap:2rem; align-items:start;">
+      <div class="peta-layout">
         
         <!-- Wadah Peta Leaflet -->
         <div>
@@ -93,15 +97,15 @@
           </div>
 
           <!-- Petunjuk Aksesibilitas Navigasi Peta -->
-          <div style="margin-top:1rem; font-size:0.8125rem; color:var(--color-text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
-            <span>Gunakan scroll mouse atau cubit layar untuk memperbesar/memperkecil peta.</span>
+          <div class="map-meta-info">
+            <span>💡 Gunakan 2 jari / cubit layar untuk memperbesar/memperkecil peta.</span>
             <span>Data Peta: &copy; OpenStreetMap Kontributor</span>
           </div>
         </div>
 
         <!-- Kolom Kanan: Panel Destinasi dalam Proses Verifikasi Lapangan -->
         <div>
-          <div style="background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:1.5rem; box-shadow:var(--shadow-sm);">
+          <div class="peta-side-panel">
             <h3 style="font-size:1.15rem; font-weight:700; color:var(--color-primary-dark); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.5rem;">
               <span>📋</span>
               <span>Status Survei Koordinat</span>

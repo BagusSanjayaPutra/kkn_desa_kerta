@@ -60,21 +60,35 @@ function initNavbar() {
 
 /**
  * Tandai tautan navigasi yang aktif
+ * Fix: Beranda hanya aktif di root path, halaman lain pakai exact/prefix match ketat
  */
 function highlightActiveNav() {
   const currentPath = window.location.pathname;
   const navLinks = document.querySelectorAll('.nav-link');
 
+  // Normalisasi path saat ini
+  const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/$/, '');
+
   navLinks.forEach(link => {
     const href = link.getAttribute('href');
     if (!href) return;
 
+    // Halaman Beranda: hanya aktif jika path benar-benar root
+    const isHomeLink = href === '/' || href === 'index.html' || href === './index.html' || href === '../index.html';
+    if (isHomeLink) {
+      const isHome = normalizedPath === '/' || normalizedPath === '' || normalizedPath.endsWith('/index.html');
+      if (isHome) link.classList.add('active');
+      return;
+    }
+
+    // Halaman lain: normalisasi href dan lakukan exact/prefix match ketat
+    const cleanHref = href.replace(/^\.\.\//, '').replace(/^\.\//, '').replace(/^\//, '');
+    const normalizedHref = '/' + cleanHref;
     if (
-      (currentPath.endsWith('/') || currentPath.endsWith('index.html') || currentPath === '') &&
-      (href === 'index.html' || href === './index.html' || href === '../index.html' || href === '/')
+      normalizedPath === normalizedHref ||
+      normalizedPath.startsWith(normalizedHref + '/') ||
+      normalizedPath.startsWith(normalizedHref + '?')
     ) {
-      link.classList.add('active');
-    } else if (href && currentPath.includes(href.replace('../', '').replace('./', ''))) {
       link.classList.add('active');
     }
   });
@@ -89,6 +103,21 @@ function initDynamicYear() {
   yearEls.forEach(el => {
     el.textContent = nowYear;
   });
+}
+
+/**
+ * Utility: escape karakter HTML berbahaya (XSS-safe rendering)
+ * Didefinisikan global agar tersedia untuk seluruh halaman publik
+ * (termasuk detail.html yang tidak memuat katalog.js / galeri.js).
+ */
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /**

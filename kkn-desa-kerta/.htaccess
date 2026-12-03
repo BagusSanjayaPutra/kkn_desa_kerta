@@ -1,0 +1,58 @@
+# =========================================================
+# JELAJAH DESA KERTA - Konfigurasi Apache (Hostinger Shared Hosting)
+# Berfungsi saat file statis disajikan langsung oleh Apache.
+# Saat aplikasi Node.js aktif (server.js), routing utama ditangani Node.
+# =========================================================
+
+# --- Modul yang dibutuhkan ---
+RewriteEngine On
+
+# --- Paksa HTTPS (Hostinger menyediakan SSL gratis Let's Encrypt) ---
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Clean URL untuk halaman publik & admin (mirip vercel.json) ---
+RewriteRule ^katalog/?$ pages/katalog.html [L]
+RewriteRule ^detail/?$ pages/detail.html [L]
+RewriteRule ^peta/?$ pages/peta.html [L]
+RewriteRule ^galeri/?$ pages/galeri.html [L]
+RewriteRule ^tentang/?$ pages/tentang.html [L]
+RewriteRule ^admin/?$ pages/admin/index.html [L]
+RewriteRule ^admin/login/?$ pages/admin/login.html [L]
+RewriteRule ^admin/objek-wisata/?$ pages/admin/objek-wisata.html [L]
+RewriteRule ^admin/galeri/?$ pages/admin/galeri.html [L]
+RewriteRule ^admin/kategori/?$ pages/admin/kategori.html [L]
+RewriteRule ^admin/peta/?$ pages/admin/peta.html [L]
+RewriteRule ^admin/pengaturan/?$ pages/admin/pengaturan.html [L]
+
+# --- Blokir akses publik langsung ke berkas konfigurasi sensitif ---
+<FilesMatch "^(admin-config\.json)$">
+  Require all denied
+</FilesMatch>
+
+# Jangan layani isi folder backup CMS secara langsung
+<IfModule mod_rewrite.c>
+  RewriteRule ^data/backups/ - [F,L]
+</IfModule>
+
+# --- Security headers dasar ---
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- Charset default ---
+AddDefaultCharset UTF-8
+
+# --- Cache aset statis agar hemat bandwidth shared hosting ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>

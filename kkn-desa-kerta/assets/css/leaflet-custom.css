@@ -2,6 +2,21 @@
  * JELAJAH DESA KERTA - STYLING PETA LEAFLET & OPENSTREETMAP
  */
 
+/* Grid Layout Peta & Side Panel */
+.peta-layout {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .peta-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
 .map-wrapper {
   position: relative;
   width: 100%;
@@ -14,12 +29,30 @@
 
 #map {
   width: 100%;
-  height: 580px;
+  height: 550px;
   z-index: 1;
 }
 
 .map-compact #map {
   height: 380px;
+}
+
+@media (max-width: 768px) {
+  #map {
+    height: 380px;
+  }
+  .map-compact #map {
+    height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  #map {
+    height: 320px;
+  }
+  .map-compact #map {
+    height: 240px;
+  }
 }
 
 /* Custom Leaflet Popup */
@@ -34,8 +67,15 @@
 .leaflet-popup-content {
   margin: 0 !important;
   line-height: 1.5 !important;
-  min-width: 240px;
-  max-width: 300px;
+  min-width: 220px;
+  max-width: 280px;
+}
+
+@media (max-width: 480px) {
+  .leaflet-popup-content {
+    min-width: 180px;
+    max-width: 230px;
+  }
 }
 
 .map-popup-card {
@@ -51,7 +91,7 @@
 }
 
 .map-popup-body {
-  padding: 1rem;
+  padding: 0.85rem 1rem;
 }
 
 .map-popup-cat {
@@ -60,7 +100,7 @@
 
 .map-popup-title {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--color-primary-dark);
   line-height: 1.3;
@@ -72,29 +112,36 @@
   color: var(--color-text-muted);
   line-height: 1.45;
   margin-bottom: 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .map-popup-actions {
   display: flex;
   gap: 0.5rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 /* Map Notice Floating Bar */
 .map-status-overlay {
   position: absolute;
-  top: 1rem;
+  top: 0.75rem;
   left: 3.5rem;
+  right: 0.75rem;
   z-index: 500;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 0.65rem 1rem;
+  padding: 0.6rem 0.9rem;
   box-shadow: var(--shadow-md);
-  max-width: 420px;
+  max-width: 440px;
   font-size: 0.8125rem;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--color-text-main);
   pointer-events: auto;
 }
@@ -102,30 +149,59 @@
 .map-status-overlay strong {
   color: var(--color-primary);
   display: block;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 
+@media (max-width: 768px) {
+  .map-status-overlay {
+    top: 0.6rem;
+    left: 3.25rem;
+    right: 0.6rem;
+    max-width: none;
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-status-overlay {
+    top: 0.5rem;
+    left: 3.25rem;
+    right: 0.5rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+  .map-status-overlay strong {
+    font-size: 0.75rem;
+  }
+}
+
+/* Legend Peta */
 .map-legend {
   position: absolute;
-  bottom: 1.5rem;
-  left: 1rem;
+  bottom: 1rem;
+  left: 0.75rem;
   z-index: 500;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 0.85rem;
   font-size: 0.75rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  max-width: calc(100% - 1.5rem);
 }
 
 .map-legend-item {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  white-space: nowrap;
 }
 
 .map-pin-sample {
@@ -133,6 +209,7 @@
   height: 12px;
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .pin-admin {
@@ -152,13 +229,58 @@
 }
 
 @media (max-width: 768px) {
-  #map {
-    height: 420px;
+  .map-legend {
+    /* Naikkan agar tidak menimpa kontrol atribusi Leaflet di pojok kanan-bawah */
+    bottom: 1.75rem;
+    left: 0.6rem;
+    right: 0.6rem;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.7rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
   }
-  .map-status-overlay {
-    left: 1rem;
-    right: 1rem;
-    max-width: none;
-    font-size: 0.75rem;
+  .map-legend-item {
+    white-space: normal;
+  }
+  /* Kontrol atribusi lebih ringkas di layar kecil */
+  .leaflet-control-attribution {
+    font-size: 0.625rem;
+    padding: 0 0.25rem;
+    background: rgba(255, 255, 255, 0.85);
   }
 }
+
+/* Side Panel & Meta Info */
+.peta-side-panel {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 768px) {
+  .peta-side-panel {
+    padding: 1.15rem;
+  }
+}
+
+.map-meta-info {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .map-meta-info {
+    font-size: 0.75rem;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+

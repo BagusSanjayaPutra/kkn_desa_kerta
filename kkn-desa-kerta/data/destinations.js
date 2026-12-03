@@ -25,13 +25,17 @@ window.DESA_KERTA_DESTINATIONS = [
     "accessNotes": "Terletak di pinggir jalur utama Payangan–Kintamani (sekitar 3 km ke arah utara dari Pasar Payangan). Dari jalan raya utama, terdapat plang nama Munduk Asri lalu masuk gang perkebunan jeruk sekitar 100-300 meter.",
     "openingHours": "Sekitar pukul 08.00 - 18.00 WITA (dianjurkan konfirmasi langsung saat survei lapangan)",
     "entranceFee": "Sekitar Rp10.000 - Rp15.000 per orang (perkiraan tiket masuk umum, menunggu konfirmasi pengelola)",
+    "price": 15000,
+    "price_child": 10000,
+    "is_bookable": true,
+    "whatsapp_number": "",
     "contact": "Sedang dalam proses konfirmasi kontak resmi pengelola",
     "sources": [
       "Website Resmi Desa Kerta (kerta.desa.id)",
       "Pemerintah Desa Kerta & Publikasi Pariwisata Daerah Gianyar"
     ],
     "verificationStatus": "partially_verified",
-    "lastUpdated": "2026-10-13",
+    "lastUpdated": "2026-11-18",
     "publicationStatus": "published",
     "verificationNotes": "Terdokumentasi pada survei awal KKN dan portal resmi desa.",
     "createdAt": "2026-10-13T14:00:00Z"
@@ -65,6 +69,10 @@ window.DESA_KERTA_DESTINATIONS = [
     "accessNotes": "Terletak di kawasan Banjar Margatengah. Dapat dicapai melalui jalan desa beraspal dan jalan lingkungan pemukiman/perkebunan.",
     "openingHours": "Dianjurkan berkunjung pada pagi atau siang hari dengan konfirmasi terlebih dahulu kepada juru pelihara",
     "entranceFee": "Donasi sukarela untuk pelestarian cagar budaya (belum ditetapkan tarif resmi)",
+    "price": 10000,
+    "price_child": 5000,
+    "is_bookable": true,
+    "whatsapp_number": "",
     "contact": "Juru pelihara cagar budaya Banjar Margatengah (kontak sedang diverifikasi)",
     "sources": [
       "Website Resmi Desa Kerta (kerta.desa.id)",
@@ -106,6 +114,10 @@ window.DESA_KERTA_DESTINATIONS = [
     "accessNotes": "Merupakan kawasan suci persembahyangan. Pengunjung wajib mematuhi etika busana adat Bali (kain kamen dan senteng), menjaga kesucian pikiran dan tutur kata, serta berkoordinasi dengan pengempon pura.",
     "openingHours": "Terbuka untuk persembahyangan; kunjungan luar wajib seizin prajuru adat",
     "entranceFee": "Bukan tempat wisata komersial (punia sukarela umat)",
+    "price": 0,
+    "price_child": 0,
+    "is_bookable": false,
+    "whatsapp_number": "",
     "contact": "Prajuru Desa Adat Kerta (sedang diverifikasi)",
     "sources": [
       "Jejaring Desa Wisata Kemenparekraf (Jadesta - Desa Wisata Bali Ditha)",
@@ -146,6 +158,10 @@ window.DESA_KERTA_DESTINATIONS = [
     "accessNotes": "Akses mudah melalui jalan utama desa. Untuk memasuki kebun milik warga, pengunjung diwajibkan meminta izin kepada pemilik kebun atau kelompok tani setempat.",
     "openingHours": "Mengikuti jam kerja petani setempat (umumnya 07.00 - 17.00 WITA)",
     "entranceFee": "Belum dikonfirmasi (sesuai kesepakatan petik buah dengan petani lokal)",
+    "price": 20000,
+    "price_child": 10000,
+    "is_bookable": true,
+    "whatsapp_number": "",
     "contact": "Kelompok Tani / Gapoktan Desa Kerta (sedang diverifikasi)",
     "sources": [
       "Profil Potensi Pertanian Desa Kerta (kerta.desa.id)",
@@ -185,6 +201,10 @@ window.DESA_KERTA_DESTINATIONS = [
     "accessNotes": "Rute jelajah alam memerlukan pemandu lokal dan perlengkapan trekking yang memadai. Kondisi rute sedang dalam pemetaan.",
     "openingHours": "Informasi belum tersedia (menunggu hasil koordinasi dengan Pokdarwis desa)",
     "entranceFee": "Belum dikonfirmasi",
+    "price": 25000,
+    "price_child": 15000,
+    "is_bookable": true,
+    "whatsapp_number": "",
     "contact": "Pokdarwis / Pengelola Desa Wisata Desa Kerta (sedang diverifikasi)",
     "sources": [
       "Dokumen Pengusulan Desa Wisata Kerta (Bali Ditha)",
@@ -231,6 +251,10 @@ window.DESA_KERTA_DESTINATIONS = [
     "accessNotes": "Roda 2 & Roda 4",
     "openingHours": "08.00–18.00 WITA",
     "entranceFee": "Gratis",
+    "price": 0,
+    "price_child": 0,
+    "is_bookable": true,
+    "whatsapp_number": "",
     "contact": "0815-4707-744",
     "sources": [
       "https://www.semuabis.com/sekar-bumi-tropical-farm-0815-4707-744"
@@ -240,5 +264,45 @@ window.DESA_KERTA_DESTINATIONS = [
     "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
     "createdAt": "2026-10-13T12:45:03.510Z",
     "lastUpdated": "2026-10-14"
+  },
+  {
+    "id": "WIS-007",
+    "slug": "goa-lawah",
+    "name": "Goa Lawah",
+    "category": "alam",
+    "shortDescription": "halo",
+    "description": "haloo",
+    "address": "banjar denpasar",
+    "coordinates": {
+      "latitude": null,
+      "longitude": null,
+      "verified": false,
+      "source": "Survei GPS Lapangan Tim KKN",
+      "verifiedAt": null
+    },
+    "photos": [
+      {
+        "url": "assets/images/destinations/uploaded/1795098040357-Screenshot2026-04-30-2f613b34452f.png",
+        "caption": "Goa Lawah",
+        "source": "Dokumentasi Lapangan Tim KKN Desa Kerta"
+      }
+    ],
+    "facilities": [],
+    "accessNotes": "roda 4",
+    "openingHours": "Informasi belum tersedia.",
+    "entranceFee": "Belum dikonfirmasi.",
+    "contact": null,
+    "price": 0,
+    "price_child": 0,
+    "is_bookable": false,
+    "whatsapp_number": "",
+    "sources": [
+      "Survei Pendataan KKN"
+    ],
+    "verificationStatus": "pending_verification",
+    "publicationStatus": "published",
+    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
+    "createdAt": "2026-11-19T14:20:40.371Z",
+    "lastUpdated": "2026-11-19"
   }
 ];

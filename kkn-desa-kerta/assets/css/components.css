@@ -27,16 +27,16 @@
 }
 
 .btn-primary {
-  background-color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary-dark) 100%);
   color: #FFFFFF;
   border: 1px solid var(--color-primary);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-dark);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
   color: #FFFFFF;
   transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 14px rgba(28, 56, 43, 0.3);
 }
 
 .btn-light {
@@ -181,9 +181,9 @@
 }
 
 .destination-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--color-sage-light);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(28, 56, 43, 0.14);
+  border-color: var(--color-sage);
 }
 
 .card-media {
@@ -202,7 +202,7 @@
 }
 
 .destination-card:hover .card-img {
-  transform: scale(1.03);
+  transform: scale(1.06);
 }
 
 .card-badge-top {
@@ -615,5 +615,301 @@
   .detail-layout-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+}
+
+/* ==================== BOOKING VIA WHATSAPP ==================== */
+.badge-bookable {
+  background: #E3F3E8;
+  color: #1B7A43;
+  border: 1px solid #A8D8BC;
+}
+
+.badge-not-bookable {
+  background: #F2F2F2;
+  color: #6B7280;
+  border: 1px solid #D9D9D9;
+}
+
+.price-panel {
+  background: linear-gradient(180deg, #F5FAF7 0%, #FFFFFF 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.35rem;
+}
+
+.price-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--color-border-light);
+}
+
+.price-row:last-of-type {
+  border-bottom: none;
+}
+
+.price-label {
+  font-size: 0.90625rem;
+  color: var(--color-text-muted);
+}
+
+.price-amount {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.price-amount small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-subtle);
+}
+
+.price-free {
+  color: #1B7A43;
+}
+
+.price-note {
+  margin-top: 0.65rem;
+  font-size: 0.775rem;
+  line-height: 1.5;
+  color: var(--color-text-subtle);
+  font-style: italic;
+}
+
+.booking-block {
+  scroll-margin-top: 5rem;
+}
+
+.booking-intro {
+  font-size: 0.90625rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.booking-unavailable {
+  background: #FFF9E6;
+  border: 1px solid #FFE082;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  font-size: 0.875rem;
+  color: #705309;
+  line-height: 1.6;
+}
+
+.booking-unavailable p {
+  margin: 0.25rem 0;
+}
+
+.booking-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.form-field .req {
+  color: #C62828;
+}
+
+.form-field input,
+.form-field textarea {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm, 8px);
+  background: #fff;
+  color: var(--color-text-main);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(28, 56, 43, 0.12);
+}
+
+.form-field input.is-invalid,
+.form-field textarea.is-invalid {
+  border-color: #C62828;
+  background: #FFF6F6;
+}
+
+.field-error {
+  font-size: 0.75rem;
+  color: #C62828;
+  min-height: 0.9rem;
+}
+
+.booking-summary {
+  background: var(--color-bg-warm, #FBF8F1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin-top: 1.15rem;
+}
+
+.summary-title {
+  font-size: 0.775rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-subtle);
+  margin-bottom: 0.5rem;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.90625rem;
+  color: var(--color-text-main);
+  padding: 0.25rem 0;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 2px solid var(--color-border);
+  font-size: 0.9375rem;
+}
+
+.summary-total strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.booking-submit-btn {
+  width: 100%;
+  margin-top: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.booking-hint {
+  margin-top: 0.65rem;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .booking-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .price-amount {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Kartu katalog: badge booking & harga */
+.card-booking-flag {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  background: #1B7A43;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-price {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.card-price small {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-text-subtle);
+}
+
+.card-price-free {
+  color: #1B7A43;
+}
+
+/* Responsivitas pelengkap halaman publik */
+@media (max-width: 560px) {
+  .cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  .card-footer .btn {
+    width: 100%;
+  }
+
+  .card-badge-top {
+    max-width: calc(100% - 2rem);
+    white-space: normal;
+  }
+
+  .detail-header-meta {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .detail-title {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+
+  .booking-summary {
+    padding: 0.85rem 1rem;
+  }
+
+  .summary-total strong {
+    font-size: 1.1rem;
   }
 }
