@@ -304,39 +304,5 @@ window.DESA_KERTA_DESTINATIONS = [
     "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
     "createdAt": "2026-11-19T14:20:40.371Z",
     "lastUpdated": "2026-11-19"
-  },
-  {
-    "id": "WIS-010",
-    "slug": "uji-alur-back-office",
-    "name": "UJI ALUR BACK OFFICE",
-    "category": "Alam",
-    "shortDescription": "",
-    "description": "Bukti sync back office ke web publik",
-    "address": "Desa Kerta",
-    "coordinates": {
-      "latitude": null,
-      "longitude": null,
-      "verified": false,
-      "source": "Menunggu verifikasi titik GPS lapangan tim survei KKN",
-      "verifiedAt": null
-    },
-    "photos": [],
-    "facilities": [],
-    "accessNotes": null,
-    "openingHours": "Informasi belum tersedia.",
-    "entranceFee": "Belum dikonfirmasi.",
-    "contact": null,
-    "price": 0,
-    "price_child": 0,
-    "is_bookable": false,
-    "whatsapp_number": "",
-    "sources": [
-      "Survei Pendataan KKN"
-    ],
-    "verificationStatus": "pending_verification",
-    "publicationStatus": "published",
-    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
-    "createdAt": "2026-12-06T20:14:53.944Z",
-    "lastUpdated": "2026-12-06"
   }
 ];
