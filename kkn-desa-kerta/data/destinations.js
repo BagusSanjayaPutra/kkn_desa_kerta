@@ -304,5 +304,39 @@ window.DESA_KERTA_DESTINATIONS = [
     "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
     "createdAt": "2026-11-19T14:20:40.371Z",
     "lastUpdated": "2026-11-19"
+  },
+  {
+    "id": "WIS-008",
+    "slug": "lapangan-puputan",
+    "name": "lapangan puputan",
+    "category": "alam",
+    "shortDescription": "",
+    "description": "",
+    "address": null,
+    "coordinates": {
+      "latitude": null,
+      "longitude": null,
+      "verified": false,
+      "source": "Survei GPS Lapangan Tim KKN",
+      "verifiedAt": null
+    },
+    "photos": [],
+    "facilities": [],
+    "accessNotes": null,
+    "openingHours": "Informasi belum tersedia.",
+    "entranceFee": "Belum dikonfirmasi.",
+    "contact": null,
+    "price": 0,
+    "price_child": 0,
+    "is_bookable": false,
+    "whatsapp_number": "",
+    "sources": [
+      "Survei Pendataan KKN"
+    ],
+    "verificationStatus": "pending_verification",
+    "publicationStatus": "published",
+    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
+    "createdAt": "2026-12-06T20:16:52.690Z",
+    "lastUpdated": "2026-12-06"
   }
 ];
