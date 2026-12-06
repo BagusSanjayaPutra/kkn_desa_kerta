@@ -304,5 +304,39 @@ window.DESA_KERTA_DESTINATIONS = [
     "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
     "createdAt": "2026-11-19T14:20:40.371Z",
     "lastUpdated": "2026-11-19"
+  },
+  {
+    "id": "WIS-008",
+    "slug": "test-sync-hapus-saya",
+    "name": "TEST SYNC - HAPUS SAYA",
+    "category": "Alam",
+    "shortDescription": "",
+    "description": "Data uji GitHub Sync",
+    "address": "Desa Kerta",
+    "coordinates": {
+      "latitude": null,
+      "longitude": null,
+      "verified": false,
+      "source": "Menunggu verifikasi titik GPS lapangan tim survei KKN",
+      "verifiedAt": null
+    },
+    "photos": [],
+    "facilities": [],
+    "accessNotes": null,
+    "openingHours": "08:00-17:00",
+    "entranceFee": "Belum dikonfirmasi.",
+    "contact": null,
+    "price": 0,
+    "price_child": 0,
+    "is_bookable": false,
+    "whatsapp_number": "",
+    "sources": [
+      "Survei Pendataan KKN"
+    ],
+    "verificationStatus": "pending_verification",
+    "publicationStatus": "published",
+    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
+    "createdAt": "2026-12-06T19:13:17.826Z",
+    "lastUpdated": "2026-12-06"
   }
 ];
