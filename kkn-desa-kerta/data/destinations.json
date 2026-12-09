@@ -49,11 +49,11 @@
     "description": "Situs Sarkofagus Margatengah merupakan bukti sejarah peradaban zaman prasejarah (Megalitikum) di Desa Kerta. Sarkofagus atau kubur batu ini ditemukan pertama kali secara tidak sengaja oleh warga setempat pada tahun 1974 saat membajak tanah di areal perkebunan. Dari hasil penelitian arkeologi dan Balai Pelestarian Cagar Budaya (BPCB), di dalamnya ditemukan artefak bekal kubur berbahan perunggu seperti gelang dan anting. Situs ini dirawat oleh juru pelihara setempat dan dikelilingi oleh lanskap perkebunan jeruk rakyat yang tenang.",
     "address": "Banjar Margatengah, Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali 80572",
     "coordinates": {
-      "latitude": null,
-      "longitude": null,
-      "verified": false,
+      "latitude": -8.316528,
+      "longitude": 115.286026,
+      "verified": true,
       "source": "Menunggu verifikasi titik GPS lapangan tim survei KKN",
-      "verifiedAt": null
+      "verifiedAt": "2026-12-09"
     },
     "photos": [
       {
@@ -79,8 +79,8 @@
       "Balai Pelestarian Cagar Budaya (BPCB)",
       "Dokumentasi Budaya Gianyar"
     ],
-    "verificationStatus": "partially_verified",
-    "lastUpdated": "2026-10-13",
+    "verificationStatus": "verified",
+    "lastUpdated": "2026-12-09",
     "publicationStatus": "published",
     "verificationNotes": "Terdokumentasi pada survei awal KKN dan portal resmi desa.",
     "createdAt": "2026-10-13T14:00:00Z"
