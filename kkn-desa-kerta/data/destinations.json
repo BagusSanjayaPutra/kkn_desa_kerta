@@ -225,11 +225,11 @@
     "description": "Sekar Bumi Tropical Farm — Pesona Agrowisata Bunga Tropis di Desa Kerta\n\nSekar Bumi Tropical Farm merupakan destinasi agrowisata yang berada di Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali. Tempat ini dikenal sebagai kawasan budidaya bunga potong tropis dan tanaman hias yang memiliki daya tarik bagi pencinta tanaman, wisatawan, serta pengunjung yang ingin mengenal lebih dekat dunia pertanian dan perkebunan.\n\nSalah satu daya tarik Sekar Bumi Tropical Farm adalah koleksi bunga tropis, termasuk Heliconia, yang memiliki bentuk dan warna khas. Selain menikmati keindahan tanaman, pengunjung berkesempatan mengenal proses budidaya bunga, mulai dari penanaman hingga perawatan tanaman, sesuai dengan program dan aktivitas yang tersedia.\n\nSebagai destinasi yang menggabungkan pertanian dan pariwisata, Sekar Bumi Tropical Farm juga dikenal menawarkan kegiatan edukasi serta aktivitas luar ruang, seperti trekking, bersepeda, berkemah, dan kegiatan kelompok tertentu sesuai ketersediaan program. Aktivitas tersebut dapat menjadi pilihan bagi rombongan keluarga, pelajar, komunitas, maupun kelompok yang ingin memperoleh pengalaman wisata berbasis alam dan pembelajaran.\n\nKeberadaan Sekar Bumi Tropical Farm turut memperlihatkan potensi Desa Kerta dalam mengembangkan agrowisata yang memadukan kegiatan pertanian, keindahan tanaman tropis, dan pengalaman edukatif. Destinasi ini menjadi salah satu pilihan bagi pengunjung yang ingin mengenal kekayaan tanaman tropis sekaligus mengeksplorasi potensi wisata di wilayah Payangan, Kabupaten Gianyar.\n\nSebelum berkunjung, wisatawan disarankan untuk menghubungi pengelola terlebih dahulu guna memastikan jam kunjungan, ketersediaan aktivitas, serta ketentuan kunjungan yang berlaku.",
     "address": "Jl. Raya Sekar Bumi No. 99, Banjar Buhu, Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali 80572, Indonesia.",
     "coordinates": {
-      "latitude": -8.343551586706921,
-      "longitude": 115.29182431241956,
+      "latitude": -8.343738,
+      "longitude": 115.291777,
       "verified": true,
       "source": "Survei GPS Lapangan Tim KKN",
-      "verifiedAt": null
+      "verifiedAt": "2026-12-09"
     },
     "photos": [
       {
@@ -259,10 +259,10 @@
     "sources": [
       "https://www.semuabis.com/sekar-bumi-tropical-farm-0815-4707-744"
     ],
-    "verificationStatus": "pending_verification",
+    "verificationStatus": "verified",
     "publicationStatus": "published",
     "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
     "createdAt": "2026-10-13T12:45:03.510Z",
-    "lastUpdated": "2026-10-14"
+    "lastUpdated": "2026-12-09"
   }
 ]
