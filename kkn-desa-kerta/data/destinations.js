@@ -126,5 +126,45 @@ window.DESA_KERTA_DESTINATIONS = [
     "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
     "createdAt": "2026-12-09T14:06:39.057Z",
     "lastUpdated": "2026-12-09"
+  },
+  {
+    "id": "WIS-004",
+    "slug": "ngawur",
+    "name": "ngawur",
+    "category": "alam",
+    "shortDescription": "",
+    "description": "",
+    "address": null,
+    "coordinates": {
+      "latitude": null,
+      "longitude": null,
+      "verified": false,
+      "source": "Survei GPS Lapangan Tim KKN",
+      "verifiedAt": null
+    },
+    "photos": [
+      {
+        "url": "assets/images/destinations/uploaded/1796825349104-download3-d1970a23872d.jpg",
+        "caption": "ngawur",
+        "source": "Dokumentasi Lapangan Tim KKN Desa Kerta"
+      }
+    ],
+    "facilities": [],
+    "accessNotes": null,
+    "openingHours": "Informasi belum tersedia.",
+    "entranceFee": "Belum dikonfirmasi.",
+    "contact": null,
+    "price": 0,
+    "price_child": 0,
+    "is_bookable": false,
+    "whatsapp_number": "",
+    "sources": [
+      "Survei Pendataan KKN"
+    ],
+    "verificationStatus": "pending_verification",
+    "publicationStatus": "published",
+    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
+    "createdAt": "2026-12-09T14:09:11.275Z",
+    "lastUpdated": "2026-12-09"
   }
 ];
