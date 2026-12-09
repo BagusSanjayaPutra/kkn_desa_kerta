@@ -45,50 +45,6 @@
     "createdAt": "2026-10-13T14:00:00Z"
   },
   {
-    "id": "WIS-004",
-    "slug": "agrowisata-kebun-jeruk-kopi",
-    "name": "Agrowisata Perkebunan Jeruk & Kopi Kerta",
-    "category": "agro",
-    "shortDescription": "Lanskap perkebunan rakyat penghasil komoditas jeruk manis dan kopi di kawasan dataran tinggi Payangan yang beriklim sejuk.",
-    "description": "Desa Kerta terkenal sebagai salah satu sentra perkebunan jeruk di Kecamatan Payangan yang berbatasan langsung dengan Kintamani. Di sepanjang jalur Banjar Pilan, Banjar Margatengah, dan sekitarnya terhampar kebun jeruk dan tanaman kopi yang subur. Pada musim panen raya, wisatawan berkesempatan menikmati suasana kebun, berinteraksi dengan kelompok tani lokal, dan merasakan pengalaman petik jeruk langsung.",
-    "address": "Banjar Pilan, Banjar Margatengah, dan sekitarnya, Desa Kerta, Kec. Payangan, Gianyar",
-    "coordinates": {
-      "latitude": null,
-      "longitude": null,
-      "verified": false,
-      "source": "Menunggu verifikasi titik GPS lapangan tim survei KKN",
-      "verifiedAt": null
-    },
-    "photos": [
-      {
-        "url": "assets/images/destinations/kebun-jeruk-1.svg",
-        "caption": "Ilustrasi lanskap perkebunan jeruk Desa Kerta (Menunggu dokumentasi foto lapangan mahasiswa KKN)",
-        "source": "Dokumentasi Tim KKN"
-      }
-    ],
-    "facilities": [
-      "Lanskap perkebunan terbuka",
-      "Akses jalan desa beraspal"
-    ],
-    "accessNotes": "Akses mudah melalui jalan utama desa. Untuk memasuki kebun milik warga, pengunjung diwajibkan meminta izin kepada pemilik kebun atau kelompok tani setempat.",
-    "openingHours": "Mengikuti jam kerja petani setempat (umumnya 07.00 - 17.00 WITA)",
-    "entranceFee": "Belum dikonfirmasi (sesuai kesepakatan petik buah dengan petani lokal)",
-    "price": 20000,
-    "price_child": 10000,
-    "is_bookable": true,
-    "whatsapp_number": "",
-    "contact": "Kelompok Tani / Gapoktan Desa Kerta (sedang diverifikasi)",
-    "sources": [
-      "Profil Potensi Pertanian Desa Kerta (kerta.desa.id)",
-      "Jejaring Desa Wisata Kemenparekraf"
-    ],
-    "verificationStatus": "pending_verification",
-    "lastUpdated": "2026-10-13",
-    "publicationStatus": "published",
-    "verificationNotes": "Terdokumentasi pada survei awal KKN dan portal resmi desa.",
-    "createdAt": "2026-10-13T14:00:00Z"
-  },
-  {
     "id": "WIS-005",
     "slug": "potensi-trekking-camping-pucak-sari",
     "name": "Jalur Trekking & Potensi Camping Ground Pucak Sari",
