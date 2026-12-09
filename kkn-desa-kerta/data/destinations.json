@@ -1,46 +1,5 @@
 [
   {
-    "id": "WIS-001",
-    "slug": "munduk-asri",
-    "name": "Objek Wisata Alam Munduk Asri",
-    "category": "alam",
-    "shortDescription": "Daya tarik wisata alam tebing dan perbukitan berhawa sejuk dengan formasi akar pohon Taep raksasa yang artistik serta perkebunan jeruk di jalur Payangan-Kintamani.",
-    "description": "Munduk Asri merupakan salah satu objek wisata alam di Desa Kerta yang menawarkan panorama lembah asri dengan pepohonan tropis dan tebing jurang yang indah. Daya tarik khas tempat ini adalah formasi akar raksasa dari pohon Taep yang merambat di dinding tebing batu. Di kawasan ini juga terdapat kebun jeruk milik warga sekitar, lorong tebing, jembatan dan instalasi bambu, serta bale-bale santai. Informasi ini bersumber dari publikasi resmi website Pemerintah Desa Kerta (kerta.desa.id).",
-    "address": "Jl. Raya Payangan - Kintamani, Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali 80572",
-    "coordinates": {
-      "latitude": -8.316528,
-      "longitude": 115.286026,
-      "verified": true,
-      "source": "Menunggu verifikasi titik GPS lapangan tim survei KKN",
-      "verifiedAt": "2026-12-09"
-    },
-    "photos": [],
-    "facilities": [
-      "Area parkir kendaraan",
-      "Toilet umum",
-      "Bale bengong / pondok istirahat",
-      "Spot foto lanskap & jembatan bambu",
-      "Warung makanan & minuman ringan"
-    ],
-    "accessNotes": "Terletak di pinggir jalur utama Payangan–Kintamani (sekitar 3 km ke arah utara dari Pasar Payangan). Dari jalan raya utama, terdapat plang nama Munduk Asri lalu masuk gang perkebunan jeruk sekitar 100-300 meter.",
-    "openingHours": "Sekitar pukul 08.00 - 18.00 WITA (dianjurkan konfirmasi langsung saat survei lapangan)",
-    "entranceFee": "Sekitar Rp10.000 - Rp15.000 per orang (perkiraan tiket masuk umum, menunggu konfirmasi pengelola)",
-    "price": 15000,
-    "price_child": 10000,
-    "is_bookable": true,
-    "whatsapp_number": "",
-    "contact": "Sedang dalam proses konfirmasi kontak resmi pengelola",
-    "sources": [
-      "Website Resmi Desa Kerta (kerta.desa.id)",
-      "Pemerintah Desa Kerta & Publikasi Pariwisata Daerah Gianyar"
-    ],
-    "verificationStatus": "verified",
-    "lastUpdated": "2026-12-09",
-    "publicationStatus": "published",
-    "verificationNotes": "Terdokumentasi pada survei awal KKN dan portal resmi desa.",
-    "createdAt": "2026-10-13T14:00:00Z"
-  },
-  {
     "id": "WIS-002",
     "slug": "situs-sarkofagus-margatengah",
     "name": "Situs Cagar Budaya Sarkofagus Margatengah",
