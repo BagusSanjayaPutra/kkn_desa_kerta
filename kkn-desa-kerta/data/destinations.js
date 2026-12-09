@@ -266,40 +266,6 @@ window.DESA_KERTA_DESTINATIONS = [
     "lastUpdated": "2026-10-14"
   },
   {
-    "id": "WIS-008",
-    "slug": "halo",
-    "name": "halo",
-    "category": "alam",
-    "shortDescription": "",
-    "description": "",
-    "address": null,
-    "coordinates": {
-      "latitude": null,
-      "longitude": null,
-      "verified": false,
-      "source": "Survei GPS Lapangan Tim KKN",
-      "verifiedAt": null
-    },
-    "photos": [],
-    "facilities": [],
-    "accessNotes": null,
-    "openingHours": "Informasi belum tersedia.",
-    "entranceFee": "Belum dikonfirmasi.",
-    "contact": null,
-    "price": 0,
-    "price_child": 0,
-    "is_bookable": false,
-    "whatsapp_number": "",
-    "sources": [
-      "Survei Pendataan KKN"
-    ],
-    "verificationStatus": "pending_verification",
-    "publicationStatus": "published",
-    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
-    "createdAt": "2026-12-06T20:36:40.980Z",
-    "lastUpdated": "2026-12-06"
-  },
-  {
     "id": "WIS-009",
     "slug": "denpasar",
     "name": "denpasar",
