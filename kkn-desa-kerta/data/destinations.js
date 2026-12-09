@@ -182,11 +182,11 @@ window.DESA_KERTA_DESTINATIONS = [
     "description": "Kondisi topografi Desa Kerta yang berbukit dengan hawa sejuk menyimpan potensi untuk kegiatan rekreasi alam aktif seperti trekking pedesaan, susur kebun dan hutan bambu, hingga area perkemahan (camping ground) di kawasan dataran tinggi Pucak Sari. Destinasi ini merupakan bagian dari agenda eksplorasi lapangan mahasiswa KKN bersama pemuda dan kelompok pengelola desa wisata untuk memetakan rute yang aman dan berkelanjutan.",
     "address": "Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali",
     "coordinates": {
-      "latitude": null,
-      "longitude": null,
-      "verified": false,
+      "latitude": -8.349709,
+      "longitude": 115.26748,
+      "verified": true,
       "source": "Menunggu verifikasi titik GPS lapangan tim survei KKN",
-      "verifiedAt": null
+      "verifiedAt": "2026-12-09"
     },
     "photos": [
       {
@@ -210,7 +210,7 @@ window.DESA_KERTA_DESTINATIONS = [
       "Dokumen Pengusulan Desa Wisata Kerta (Bali Ditha)",
       "Catatan Observasi Awal KKN"
     ],
-    "verificationStatus": "pending_verification",
+    "verificationStatus": "verified",
     "lastUpdated": "2026-12-09",
     "publicationStatus": "published",
     "verificationNotes": "Terdokumentasi pada survei awal KKN dan portal resmi desa.",
