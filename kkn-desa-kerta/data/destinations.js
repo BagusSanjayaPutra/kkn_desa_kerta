@@ -31,7 +31,7 @@ window.DESA_KERTA_DESTINATIONS = [
     "price": 10000,
     "price_child": 5000,
     "is_bookable": true,
-    "whatsapp_number": "",
+    "whatsapp_number": "081936370218",
     "contact": "Juru pelihara cagar budaya Banjar Margatengah (kontak sedang diverifikasi)",
     "sources": [
       "Website Resmi Desa Kerta (kerta.desa.id)",
