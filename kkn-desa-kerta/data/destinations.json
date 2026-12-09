@@ -45,50 +45,6 @@
     "createdAt": "2026-10-13T14:00:00Z"
   },
   {
-    "id": "WIS-003",
-    "slug": "pura-alas-angker",
-    "name": "Pura Alas Angker (Situs Spiritual & Sejarah Desa)",
-    "category": "religi",
-    "shortDescription": "Tempat persembahyangan suci umat Hindu yang lekat dengan sejarah perjalanan spiritual Ida Rsi Markandeya serta filosofi asal-usul nama Desa Kerta.",
-    "description": "Pura Alas Angker memiliki nilai historis dan spiritual yang sangat mendalam bagi krama Desa Kerta. Berdasarkan penuturan sejarah lokal dan babad perjalanan suci, wilayah ini berkaitan dengan perjalanan Maha Rsi Markandeya pada abad ke-8. Hutan yang semula dikenal sangat lebat dan angker (Wana/Alas Angker) kemudian menjadi tempat memohon keselamatan hingga wilayah sekitarnya menjadi subur dan tenteram (Kerta). Pura ini dikeramatkan dan menjadi pusat kegiatan keagamaan krama adat.",
-    "address": "Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali",
-    "coordinates": {
-      "latitude": null,
-      "longitude": null,
-      "verified": false,
-      "source": "Menunggu verifikasi titik GPS lapangan tim survei KKN",
-      "verifiedAt": null
-    },
-    "photos": [
-      {
-        "url": "assets/images/destinations/pura-alas-angker-1.svg",
-        "caption": "Ilustrasi kawasan Pura Alas Angker (Menunggu dokumentasi foto lapangan mahasiswa KKN)",
-        "source": "Dokumentasi Tim KKN"
-      }
-    ],
-    "facilities": [
-      "Area persembahyangan suci krama",
-      "Kawasan pelestarian lingkungan desa"
-    ],
-    "accessNotes": "Merupakan kawasan suci persembahyangan. Pengunjung wajib mematuhi etika busana adat Bali (kain kamen dan senteng), menjaga kesucian pikiran dan tutur kata, serta berkoordinasi dengan pengempon pura.",
-    "openingHours": "Terbuka untuk persembahyangan; kunjungan luar wajib seizin prajuru adat",
-    "entranceFee": "Bukan tempat wisata komersial (punia sukarela umat)",
-    "price": 0,
-    "price_child": 0,
-    "is_bookable": false,
-    "whatsapp_number": "",
-    "contact": "Prajuru Desa Adat Kerta (sedang diverifikasi)",
-    "sources": [
-      "Jejaring Desa Wisata Kemenparekraf (Jadesta - Desa Wisata Bali Ditha)",
-      "Babad Penuturan Desa Adat Kerta"
-    ],
-    "verificationStatus": "partially_verified",
-    "lastUpdated": "2026-10-13",
-    "publicationStatus": "published",
-    "verificationNotes": "Terdokumentasi pada survei awal KKN dan portal resmi desa.",
-    "createdAt": "2026-10-13T14:00:00Z"
-  },
-  {
     "id": "WIS-004",
     "slug": "agrowisata-kebun-jeruk-kopi",
     "name": "Agrowisata Perkebunan Jeruk & Kopi Kerta",
