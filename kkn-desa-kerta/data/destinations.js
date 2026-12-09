@@ -2,7 +2,7 @@ window.DESA_KERTA_DESTINATIONS = [
   {
     "id": "WIS-002",
     "slug": "situs-sarkofagus-margatengah",
-    "name": "Situs Cagar Budaya Sarkofagus",
+    "name": "Situs Cagar Budaya Sarkofagus Margatengah",
     "category": "budaya",
     "shortDescription": "Situs purbakala zaman Megalitikum berupa kubur batu (sarkofagus) yang ditemukan warga pada tahun 1974 di Banjar Margatengah, terdaftar sebagai cagar budaya.",
     "description": "Situs Sarkofagus Margatengah merupakan bukti sejarah peradaban zaman prasejarah (Megalitikum) di Desa Kerta. Sarkofagus atau kubur batu ini ditemukan pertama kali secara tidak sengaja oleh warga setempat pada tahun 1974 saat membajak tanah di areal perkebunan. Dari hasil penelitian arkeologi dan Balai Pelestarian Cagar Budaya (BPCB), di dalamnya ditemukan artefak bekal kubur berbahan perunggu seperti gelang dan anting. Situs ini dirawat oleh juru pelihara setempat dan dikelilingi oleh lanskap perkebunan jeruk rakyat yang tenang.",
