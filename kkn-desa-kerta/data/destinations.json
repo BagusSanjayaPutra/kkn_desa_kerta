@@ -86,5 +86,45 @@
     "publicationStatus": "published",
     "verificationNotes": "Terdokumentasi pada survei awal KKN dan portal resmi desa.",
     "createdAt": "2026-10-13T14:00:00Z"
+  },
+  {
+    "id": "WIS-003",
+    "slug": "wisata-alam-terasering",
+    "name": "Wisata Alam Terasering",
+    "category": "alam",
+    "shortDescription": "Terasering Banjar Saren yang terletak di Desa Kerta, Kecamatan Payangan, merupakan salah satu potensi wisata alam yang menawarkan keindahan hamparan persawahan bertingkat dengan suasana pedesaan yang asri dan menenangkan. Pemandangan hijau yang berpadu dengan kondisi alam sekitar menciptakan daya tarik tersendiri bagi wisatawan yang ingin menikmati keindahan alam Bali. Tempat ini juga memiliki potensi sebagai lokasi fotografi, wisata santai, serta sarana untuk mengenal kehidupan dan aktivitas pertanian masyarakat setempat.",
+    "description": "Terasering Banjar Saren merupakan salah satu potensi wisata alam yang berada di wilayah Banjar Saren, Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali. Kawasan ini menyuguhkan panorama alam berupa hamparan persawahan bertingkat yang membentuk pola terasering mengikuti kontur tanah. Keindahan tersebut menjadi daya tarik tersendiri, terutama bagi wisatawan yang ingin menikmati suasana alam pedesaan yang masih asri, jauh dari keramaian perkotaan.\n\nKeunikan terasering ini terletak pada susunan lahan persawahan yang bertingkat dan berpadu dengan lingkungan hijau di sekitarnya. Pemandangan tersebut menciptakan suasana yang sejuk, alami, dan menenangkan. Selain menjadi bagian dari keindahan lanskap Desa Kerta, area persawahan ini juga mencerminkan kehidupan masyarakat setempat yang masih erat kaitannya dengan sektor pertanian.\n\nDari sisi pariwisata, Terasering Banjar Saren memiliki potensi untuk dikembangkan sebagai destinasi wisata berbasis alam dan pedesaan (rural tourism). Kawasan ini dapat dimanfaatkan sebagai tempat menikmati panorama alam, fotografi, bersantai, serta mengenal aktivitas pertanian tradisional masyarakat setempat. Pengembangan potensi wisata ini diharapkan dapat memperkenalkan keindahan alam Desa Kerta kepada masyarakat luas sekaligus membuka peluang peningkatan ekonomi bagi warga sekitar.\n\nDengan keindahan alam dan suasana pedesaan yang dimilikinya, Terasering Banjar Saren berpotensi menjadi salah satu daya tarik wisata unggulan Desa Kerta yang mengedepankan konsep pariwisata alam berkelanjutan dengan tetap menjaga kelestarian lingkungan dan kearifan lokal masyarakat.",
+    "address": "Banjar Saren,Desa Kerta,Payangan,Gianyar",
+    "coordinates": {
+      "latitude": -8.531875,
+      "longitude": 115.261854,
+      "verified": true,
+      "source": "Survei GPS Lapangan Tim KKN",
+      "verifiedAt": null
+    },
+    "photos": [
+      {
+        "url": "assets/images/destinations/uploaded/1796825908799-TeraseringSawahTropi-ebba90d7a4c8.png",
+        "caption": "Hamparan sawah bertingkat berpadu dengan pohon kelapa",
+        "source": "Dokumentasi Lapangan Tim KKN Desa Kerta"
+      }
+    ],
+    "facilities": [],
+    "accessNotes": null,
+    "openingHours": "Informasi belum tersedia.",
+    "entranceFee": "Belum dikonfirmasi.",
+    "contact": null,
+    "price": 0,
+    "price_child": 0,
+    "is_bookable": false,
+    "whatsapp_number": "",
+    "sources": [
+      "Survei Pendataan KKN"
+    ],
+    "verificationStatus": "pending_verification",
+    "publicationStatus": "published",
+    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
+    "createdAt": "2026-12-09T14:18:31.734Z",
+    "lastUpdated": "2026-12-09"
   }
 ]
