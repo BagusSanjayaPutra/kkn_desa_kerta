@@ -104,7 +104,7 @@ window.DESA_KERTA_DESTINATIONS = [
     },
     "photos": [
       {
-        "url": "assets/images/destinations/uploaded/1796825908799-TeraseringSawahTropi-ebba90d7a4c8.png",
+        "url": "assets/images/destinations/uploaded/1796825948525-TeraseringSawahTropi-aa5123c56fba.png",
         "caption": "Hamparan sawah bertingkat berpadu dengan pohon kelapa",
         "source": "Dokumentasi Lapangan Tim KKN Desa Kerta"
       }
