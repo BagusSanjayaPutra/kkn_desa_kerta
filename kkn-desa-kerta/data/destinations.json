@@ -8,11 +8,11 @@
     "description": "Munduk Asri merupakan salah satu objek wisata alam di Desa Kerta yang menawarkan panorama lembah asri dengan pepohonan tropis dan tebing jurang yang indah. Daya tarik khas tempat ini adalah formasi akar raksasa dari pohon Taep yang merambat di dinding tebing batu. Di kawasan ini juga terdapat kebun jeruk milik warga sekitar, lorong tebing, jembatan dan instalasi bambu, serta bale-bale santai. Informasi ini bersumber dari publikasi resmi website Pemerintah Desa Kerta (kerta.desa.id).",
     "address": "Jl. Raya Payangan - Kintamani, Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali 80572",
     "coordinates": {
-      "latitude": null,
-      "longitude": null,
-      "verified": false,
+      "latitude": -8.343738,
+      "longitude": 115.291777,
+      "verified": true,
       "source": "Menunggu verifikasi titik GPS lapangan tim survei KKN",
-      "verifiedAt": null
+      "verifiedAt": "2026-12-09"
     },
     "photos": [],
     "facilities": [
@@ -34,8 +34,8 @@
       "Website Resmi Desa Kerta (kerta.desa.id)",
       "Pemerintah Desa Kerta & Publikasi Pariwisata Daerah Gianyar"
     ],
-    "verificationStatus": "partially_verified",
-    "lastUpdated": "2026-11-18",
+    "verificationStatus": "verified",
+    "lastUpdated": "2026-12-09",
     "publicationStatus": "published",
     "verificationNotes": "Terdokumentasi pada survei awal KKN dan portal resmi desa.",
     "createdAt": "2026-10-13T14:00:00Z"
