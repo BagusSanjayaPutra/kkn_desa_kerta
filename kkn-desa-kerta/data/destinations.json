@@ -86,54 +86,5 @@
     "publicationStatus": "published",
     "verificationNotes": "Terdokumentasi pada survei awal KKN dan portal resmi desa.",
     "createdAt": "2026-10-13T14:00:00Z"
-  },
-  {
-    "id": "WIS-006",
-    "slug": "objek-wisata-sekar-bumi-farm",
-    "name": "Objek Wisata Sekar Bumi Farm",
-    "category": "alam",
-    "shortDescription": "Sekar Bumi Tropical Farm merupakan destinasi agrowisata di Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali, yang menawarkan keindahan kebun bunga tropis dan beragam tanaman hias. Pengunjung dapat mengenal dunia budidaya bunga, menikmati suasana perkebunan, serta menjelajahi pilihan kegiatan edukasi dan rekreasi alam.",
-    "description": "Sekar Bumi Tropical Farm — Pesona Agrowisata Bunga Tropis di Desa Kerta\n\nSekar Bumi Tropical Farm merupakan destinasi agrowisata yang berada di Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali. Tempat ini dikenal sebagai kawasan budidaya bunga potong tropis dan tanaman hias yang memiliki daya tarik bagi pencinta tanaman, wisatawan, serta pengunjung yang ingin mengenal lebih dekat dunia pertanian dan perkebunan.\n\nSalah satu daya tarik Sekar Bumi Tropical Farm adalah koleksi bunga tropis, termasuk Heliconia, yang memiliki bentuk dan warna khas. Selain menikmati keindahan tanaman, pengunjung berkesempatan mengenal proses budidaya bunga, mulai dari penanaman hingga perawatan tanaman, sesuai dengan program dan aktivitas yang tersedia.\n\nSebagai destinasi yang menggabungkan pertanian dan pariwisata, Sekar Bumi Tropical Farm juga dikenal menawarkan kegiatan edukasi serta aktivitas luar ruang, seperti trekking, bersepeda, berkemah, dan kegiatan kelompok tertentu sesuai ketersediaan program. Aktivitas tersebut dapat menjadi pilihan bagi rombongan keluarga, pelajar, komunitas, maupun kelompok yang ingin memperoleh pengalaman wisata berbasis alam dan pembelajaran.\n\nKeberadaan Sekar Bumi Tropical Farm turut memperlihatkan potensi Desa Kerta dalam mengembangkan agrowisata yang memadukan kegiatan pertanian, keindahan tanaman tropis, dan pengalaman edukatif. Destinasi ini menjadi salah satu pilihan bagi pengunjung yang ingin mengenal kekayaan tanaman tropis sekaligus mengeksplorasi potensi wisata di wilayah Payangan, Kabupaten Gianyar.\n\nSebelum berkunjung, wisatawan disarankan untuk menghubungi pengelola terlebih dahulu guna memastikan jam kunjungan, ketersediaan aktivitas, serta ketentuan kunjungan yang berlaku.",
-    "address": "Jl. Raya Sekar Bumi No. 99, Banjar Buhu, Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali 80572, Indonesia.",
-    "coordinates": {
-      "latitude": -8.343738,
-      "longitude": 115.291777,
-      "verified": true,
-      "source": "Survei GPS Lapangan Tim KKN",
-      "verifiedAt": "2026-12-09"
-    },
-    "photos": [
-      {
-        "url": "assets/images/destinations/uploaded/1791895503488-TropicalCottageRefle-7eae4b866af1.png",
-        "caption": "Objek Wisata Sekar Bumi Farm",
-        "source": "Dokumentasi Lapangan Tim KKN Desa Kerta"
-      }
-    ],
-    "facilities": [
-      "Kebun bunga tropis",
-      "kegiatan edukasi perkebunan",
-      "workshop merangkai bunga",
-      "area kegiatan kelompok",
-      "camping",
-      "trekking",
-      "bersepeda",
-      "dan kegiatan outbound."
-    ],
-    "accessNotes": "Roda 2 & Roda 4",
-    "openingHours": "08.00–18.00 WITA",
-    "entranceFee": "Gratis",
-    "price": 0,
-    "price_child": 0,
-    "is_bookable": true,
-    "whatsapp_number": "",
-    "contact": "0815-4707-744",
-    "sources": [
-      "https://www.semuabis.com/sekar-bumi-tropical-farm-0815-4707-744"
-    ],
-    "verificationStatus": "verified",
-    "publicationStatus": "published",
-    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
-    "createdAt": "2026-10-13T12:45:03.510Z",
-    "lastUpdated": "2026-12-09"
   }
 ]
