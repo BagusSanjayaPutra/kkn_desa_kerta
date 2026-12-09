@@ -166,5 +166,45 @@ window.DESA_KERTA_DESTINATIONS = [
     "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
     "createdAt": "2026-12-09T14:35:55.519Z",
     "lastUpdated": "2026-12-09"
+  },
+  {
+    "id": "WIS-006",
+    "slug": "jembatan-kuning-ramayana",
+    "name": "Jembatan Kuning Ramayana",
+    "category": "alam",
+    "shortDescription": "Jembatan Kuning Ramayana merupakan salah satu daya tarik wisata alam yang berada di kawasan Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali. Jembatan ini menawarkan pemandangan alam yang asri dengan suasana pedesaan dan aliran sungai di bawahnya. Tempat ini menjadi salah satu lokasi menarik untuk menikmati keindahan alam dan berfoto.",
+    "description": "Jembatan Kuning Ramayana merupakan salah satu daya tarik wisata yang berada di kawasan Taman Ramayana, Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali. Jembatan ini memiliki ciri khas warna kuning dengan konstruksi jembatan gantung yang menghubungkan kawasan di sekitar Banjar Pilan dan Banjar Penyabangan. Di sekitar jembatan terdapat kawasan aliran sungai yang dikelilingi pepohonan hijau sehingga menciptakan suasana alami, sejuk, dan menenangkan. Pengunjung dapat menikmati pemandangan alam, berjalan melintasi jembatan, serta mengabadikan momen melalui fotografi. Kawasan ini juga memiliki potensi untuk dikembangkan sebagai wisata alam dan agrowisata yang mendukung pengembangan Desa Wisata Kerta.",
+    "address": "Banjar Penyabangan,Desa Kerta,Payangan,Gianyar",
+    "coordinates": {
+      "latitude": -8.350585,
+      "longitude": 115.274531,
+      "verified": true,
+      "source": "Survei GPS Lapangan Tim KKN",
+      "verifiedAt": null
+    },
+    "photos": [
+      {
+        "url": "assets/images/destinations/uploaded/1796827644796-WhatsAppImage2026-12-6527f059c2db.jpeg",
+        "caption": "Perpaduan antara jembatan gantung dan patung cerita kisah ramayana",
+        "source": "Dokumentasi Lapangan Tim KKN Desa Kerta"
+      }
+    ],
+    "facilities": [],
+    "accessNotes": null,
+    "openingHours": "Informasi belum tersedia.",
+    "entranceFee": "Belum dikonfirmasi.",
+    "contact": null,
+    "price": 0,
+    "price_child": 0,
+    "is_bookable": false,
+    "whatsapp_number": "",
+    "sources": [
+      "Survei Pendataan KKN"
+    ],
+    "verificationStatus": "pending_verification",
+    "publicationStatus": "published",
+    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
+    "createdAt": "2026-12-09T14:47:27.055Z",
+    "lastUpdated": "2026-12-09"
   }
 ];
