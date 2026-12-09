@@ -126,5 +126,45 @@
     "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
     "createdAt": "2026-12-09T14:18:31.734Z",
     "lastUpdated": "2026-12-09"
+  },
+  {
+    "id": "WIS-004",
+    "slug": "kebun-raya-gianyar",
+    "name": "Kebun  Raya Gianyar",
+    "category": "alam",
+    "shortDescription": "Kebun Raya Gianyar merupakan kawasan konservasi tumbuhan yang terletak di Banjar Pilan, Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali. Tempat ini menawarkan suasana alam yang asri dengan keanekaragaman tumbuhan dan lingkungan hutan yang masih terjaga. Kebun raya ini menjadi tempat wisata alam sekaligus sarana edukasi dan pelestarian lingkungan.",
+    "description": "Kebun Raya Gianyar merupakan kawasan pelestarian keanekaragaman hayati yang berada di Banjar Pilan, Desa Kerta, Kecamatan Payangan, Kabupaten Gianyar, Bali. Kawasan ini memiliki berbagai jenis tumbuhan, pepohonan besar, tanaman obat tradisional, serta tanaman yang digunakan dalam upacara adat dan keagamaan masyarakat Bali. Selain menyuguhkan keindahan alam yang hijau dan suasana yang sejuk, Kebun Raya Gianyar juga berperan sebagai tempat konservasi tumbuhan, penelitian, dan pendidikan lingkungan. Keberadaannya menjadi salah satu potensi wisata alam Desa Kerta yang dapat memperkenalkan kekayaan flora, budaya, serta kearifan lokal Bali kepada masyarakat dan wisatawan.",
+    "address": "Banjar Pilan,Desa Kerta,Payangan,Gianyar",
+    "coordinates": {
+      "latitude": -8.350798,
+      "longitude": 115.26748,
+      "verified": true,
+      "source": "Survei GPS Lapangan Tim KKN",
+      "verifiedAt": null
+    },
+    "photos": [
+      {
+        "url": "assets/images/destinations/uploaded/1796826952730-WhatsAppImage2026-11-dd9cf94b05f2.jpeg",
+        "caption": "Disambut dengan gapura megah yang kokoh dengan pepohonan disekelilingnya",
+        "source": "Dokumentasi Lapangan Tim KKN Desa Kerta"
+      }
+    ],
+    "facilities": [],
+    "accessNotes": null,
+    "openingHours": "Informasi belum tersedia.",
+    "entranceFee": "Belum dikonfirmasi.",
+    "contact": null,
+    "price": 0,
+    "price_child": 0,
+    "is_bookable": true,
+    "whatsapp_number": "",
+    "sources": [
+      "Survei Pendataan KKN"
+    ],
+    "verificationStatus": "pending_verification",
+    "publicationStatus": "published",
+    "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
+    "createdAt": "2026-12-09T14:35:55.519Z",
+    "lastUpdated": "2026-12-09"
   }
 ]
