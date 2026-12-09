@@ -16,7 +16,7 @@ window.DESA_KERTA_DESTINATIONS = [
     },
     "photos": [
       {
-        "url": "assets/images/destinations/sarkofagus-1.svg",
+        "url": "assets/images/destinations/uploaded/1796826604151-Barcelona-8610f2d2ce2d.jpg",
         "caption": "Ilustrasi cagar budaya Sarkofagus Margatengah (Menunggu dokumentasi foto lapangan mahasiswa KKN)",
         "source": "Dokumentasi Tim KKN"
       }
