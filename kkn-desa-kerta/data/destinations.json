@@ -154,8 +154,8 @@
     "openingHours": "Informasi belum tersedia.",
     "entranceFee": "Belum dikonfirmasi.",
     "contact": null,
-    "price": 0,
-    "price_child": 0,
+    "price": 25,
+    "price_child": 10,
     "is_bookable": true,
     "whatsapp_number": "",
     "sources": [
@@ -165,7 +165,7 @@
     "publicationStatus": "published",
     "verificationNotes": "Data baru ditambahkan melalui CMS admin.",
     "createdAt": "2026-12-09T14:35:55.519Z",
-    "lastUpdated": "2026-12-09"
+    "lastUpdated": "2026-12-15"
   },
   {
     "id": "WIS-006",
